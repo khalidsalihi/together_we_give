@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Reports & Publications | Together We Give</title>
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    
+        <style>
+        /* ===== REPORTS PAGE STYLES ===== */
+        :root {
+            /* Charity Theme Colors */
+            --charity-blue: #1a5f7a;
+            --charity-teal: #2a9d8f;
+            --charity-gold: #e9c46a;
+            --charity-coral: #f4a261;
+            --charity-sienna: #e76f51;
+            
+            /* Neutral Colors - Light Theme */
+            --neutral-900: #1a1a1a;
+            --neutral-800: #2d2d2d;
+            --neutral-700: #404040;
+            --neutral-600: #5a5a5a;
+            --neutral-500: #757575;
+            --neutral-400: #a0a0a0;
+            --neutral-300: #c7c7c7;
+            --neutral-200: #e0e0e0;
+            --neutral-100: #f5f5f5;
+            --neutral-50: #fafafa;
+            
+            /* Background Colors - Light Theme */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-surface: #ffffff;
+            
+            /* Text Colors - Light Theme */
+            --text-primary: #1a1a1a;
+            --text-secondary: #404040;
+            --text-tertiary: #5a5a5a;
+            
+            /* Category Colors */
+            --cat-financial: #1a5f7a;      /* Blue */
+            --cat-monthly: #2a9d8f;        /* Teal */
+            --cat-annual: #e9c46a;         /* Gold */
+            --cat-emergency: #f4a261;      /* Coral */
+            --cat-projects: #e76f51;       /* Sienna */
+            --cat-impact: #8a4fff;         /* Purple */
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--charity-blue) 0%, var(--charity-teal) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--charity-coral) 0%, var(--charity-sienna) 100%);
+            --gradient-gold: linear-gradient(135deg, var(--charity-gold) 0%, #f4d35e 100%);
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            
+            /* Borders */
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 16px;
+            --border-radius-xl: 20px;
+            --border-radius-full: 9999px;
+            
+            /* Transitions */
+            --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        body {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .raport-hero {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(135deg, 
+                rgba(26, 95, 122, 0.95) 0%,
+                rgba(42, 157, 143, 0.9) 100%),
+                url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .raport-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M20,50 Q50,20 80,50 Q50,80 20,50" fill="white"/></svg>') repeat;
+            background-size: 150px;
+            animation: floatBackground 40s linear infinite;
+        }
+
+        @keyframes floatBackground {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        /* Main Content */
+        .reports-section {
+            padding: 5rem 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Category Filter */
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            padding: 1.5rem;
+            background: var(--bg-surface);
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--neutral-200);
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--neutral-100);
+            border: 2px solid var(--neutral-200);
+            border-radius: var(--border-radius-full);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-btn:hover {
+            background: var(--neutral-200);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Reports Intro */
+        .reports-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Reports Grid */
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        /* Report Card */
+        .report-card {
+            background: var(--bg-surface);
+            border-radius: var(--border-radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--neutral-200);
+            transition: all var(--transition-base);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .report-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .report-card.category-financial { border-top: 4px solid var(--cat-financial); }
+        .report-card.category-monthly { border-top: 4px solid var(--cat-monthly); }
+        .report-card.category-annual { border-top: 4px solid var(--cat-annual); }
+        .report-card.category-emergency { border-top: 4px solid var(--cat-emergency); }
+        .report-card.category-projects { border-top: 4px solid var(--cat-projects); }
+        .report-card.category-impact { border-top: 4px solid var(--cat-impact); }
+
+        /* Card Header */
+        .report-header {
+            padding: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            background: linear-gradient(135deg, 
+                rgba(26, 95, 122, 0.05) 0%,
+                rgba(42, 157, 143, 0.05) 100%);
+        }
+
+        .report-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .category-financial .report-icon { background: var(--cat-financial); }
+        .category-monthly .report-icon { background: var(--cat-monthly); }
+        .category-annual .report-icon { background: var(--cat-annual); }
+        .category-emergency .report-icon { background: var(--cat-emergency); }
+        .category-projects .report-icon { background: var(--cat-projects); }
+        .category-impact .report-icon { background: var(--cat-impact); }
+
+        .report-category {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: var(--border-radius-full);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .category-financial .report-category { 
+            background: rgba(26, 95, 122, 0.1);
+            color: var(--cat-financial);
+        }
+        .category-monthly .report-category { 
+            background: rgba(42, 157, 143, 0.1);
+            color: var(--cat-monthly);
+        }
+        .category-annual .report-category { 
+            background: rgba(233, 196, 106, 0.1);
+            color: #b68e1a;
+        }
+        .category-emergency .report-category { 
+            background: rgba(244, 162, 97, 0.1);
+            color: var(--cat-emergency);
+        }
+        .category-projects .report-category { 
+            background: rgba(231, 111, 81, 0.1);
+            color: var(--cat-projects);
+        }
+        .category-impact .report-category { 
+            background: rgba(138, 79, 255, 0.1);
+            color: var(--cat-impact);
+        }
+
+        /* Card Body */
+        .report-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .report-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .report-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .report-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--neutral-50);
+            border-radius: var(--border-radius-md);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+
+        .meta-item i {
+            color: var(--charity-teal);
+        }
+
+        .report-highlights {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .report-highlights li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .report-highlights i {
+            color: var(--charity-teal);
+            font-size: 0.8rem;
+        }
+
+        /* Card Footer */
+        .report-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--neutral-200);
+            background: var(--neutral-50);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .report-stats {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+
+        .stat-item i {
+            color: var(--charity-gold);
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .report-btn {
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--border-radius-md);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-view {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-download {
+            background: var(--bg-surface);
+            color: var(--charity-blue);
+            border: 2px solid var(--charity-teal);
+        }
+
+        .report-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Stats Section */
+        .reports-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stats-card {
+            background: var(--bg-surface);
+            padding: 2rem;
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--neutral-200);
+            text-align: center;
+            transition: all var(--transition-base);
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .stats-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .reports-cta {
+            padding: 4rem;
+            background: linear-gradient(135deg, 
+                rgba(233, 196, 106, 0.95) 0%,
+                rgba(244, 211, 94, 0.9) 100%);
+            border-radius: var(--border-radius-xl);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reports-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><circle cx="50" cy="50" r="40" fill="white"/></svg>') repeat;
+            background-size: 100px;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .cta-description {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius-lg);
+            font-weight: 700;
+            text-decoration: none;
+            transition: all var(--transition-base);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 10px 25px rgba(26, 95, 122, 0.25);
+        }
+
+        .btn-secondary {
+            background: var(--bg-surface);
+            color: var(--charity-blue);
+            border: 2px solid var(--charity-teal);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stagger animations */
+        .report-card:nth-child(1) { animation-delay: 0.1s; }
+        .report-card:nth-child(2) { animation-delay: 0.2s; }
+        .report-card:nth-child(3) { animation-delay: 0.3s; }
+        .report-card:nth-child(4) { animation-delay: 0.4s; }
+        .report-card:nth-child(5) { animation-delay: 0.5s; }
+        .report-card:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .reports-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .reports-section {
+                padding: 3rem 1rem;
+            }
+            
+            .reports-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-filter {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .report-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .report-actions {
+                width: 100%;
+            }
+            
+            .report-btn {
+                flex: 1;
+                justify-content: center;
+            }
+            
+            .reports-cta {
+                padding: 3rem 1.5rem;
+            }
+            
+            .cta-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .raport-hero {
+                padding: 4rem 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            .reports-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .cta-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Dark Theme Support */
+        .dark-theme {
+            --charity-blue: #2a9d8f;
+            --charity-teal: #1a5f7a;
+            --charity-gold: #e9c46a;
+            --charity-coral: #f4a261;
+            --charity-sienna: #e76f51;
+            
+            --neutral-900: #f5f5f5;
+            --neutral-800: #e0e0e0;
+            --neutral-700: #c7c7c7;
+            --neutral-600: #a0a0a0;
+            --neutral-500: #757575;
+            --neutral-400: #5a5a5a;
+            --neutral-300: #404040;
+            --neutral-200: #2d2d2d;
+            --neutral-100: #1a1a1a;
+            --neutral-50: #0a0a0a;
+            
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-surface: #2d2d2d;
+            
+            --text-primary: #ffffff;
+            --text-secondary: #e0e0e0;
+            --text-tertiary: #c7c7c7;
+        }
+
+        .dark-theme .report-card {
+            border-color: var(--neutral-300);
+        }
+
+        .dark-theme .report-meta {
+            background: var(--neutral-100);
+        }
+
+        .dark-theme .report-footer {
+            background: var(--neutral-100);
+            border-color: var(--neutral-300);
+        }
+
+        .dark-theme .stats-card {
+            border-color: var(--neutral-300);
+        }
+
+        .dark-theme .btn-secondary {
+            background: var(--neutral-100);
+        }
+    </style>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="announcement-content">
+            <div class="announcement-item">
+                <i class="fas fa-hands-helping"></i>
+                <span>Supporting families in need across Morocco</span>
+            </div>
+            <div class="announcement-item">
+                <i class="fas fa-heart"></i>
+                <span>Over 12,500 families helped since 2010</span>
+            </div>
+            <div class="announcement-item">
+                <i class="fas fa-users"></i>
+                <span>Join 850+ volunteers making a difference</span>
+            </div>
+            <div class="announcement-item">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Providing education support to 2,300+ children</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-navigation">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="logo-wrapper">
+                <img src="../assets/images/image.png" width="70" alt="Together We Give Logo" class="logo">
+            </div>
+            <div class="brand-identity">
+                <div class="brand-name">Together We Give</div>
+                <div class="brand-tagline">Humanitarian Charity Association</div>
+            </div>
+        </div>    
+        <!-- Right Controls -->
+        <div class="nav-controls">
+            <!-- Language Selector -->
+            <div class="continer_paron" style="display: flex;flex-direction: row; align-items: center; gap:12px;">
+                <div class="language-selector">
+                    <!-- <button class="lang-toggle">
+                        <div class="lang-flag us">EN</div>
+                        <span>English</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>
+                    </button>
+                    <div class="lang-dropdown">
+                        <div class="lang-option" onclick="changeLanguage('ar')">
+                            <div class="lang-flag ma"><img src="../assets/images/morocco.png" width="25" alt="drapo"></div>
+                            <span>العربية</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('en')">
+                            <div class="lang-flag us"><img src="../assets/images/usi.png" width="25" alt="drapo"></div>
+                            <span>English</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('fr')">
+                            <div class="lang-flag fr"><img src="../assets/images/france.png" width="25" alt="drapo"></div>
+                            <span>Français</span>
+                        </div>
+                    </div> -->
+                </div>
+                
+                <!-- Theme Toggle -->
+                <div class="theme-toggle">
+                    <input type="checkbox" id="themeToggle" class="theme-checkbox">
+                    <label for="themeToggle" class="theme-slider"></label>
+                </div>
+            </div>
+            
+            <!-- Auth Buttons -->
+            <div class="auth-section">
+                <a href="../auth/login.html" class="auth-btn btn-login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </a>
+                <a href="../auth/SignUp.html" class="auth-btn btn-signup">
+                    <i class="fas fa-user-plus"></i>
+                    Sign Up
+                </a>
+            </div>
+            
+            <!-- Mobile Toggle -->
+            <button class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Center Navigation -->
+                 <!-- Center Navigation -->
+        <div class="nav-center">
+            <!-- Home -->
+            <div class="nav-item">
+                <a href="../index.php" class="nav-link ">
+                    <i class="fas fa-home nav-icon"></i>
+                    Home
+                </a>
+            </div>
+            
+            <!-- About Dropdown -->
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-info-circle nav-icon"></i>
+                    About
+                    <i class="fas fa-chevron-down" style="font-size: 0.8rem; margin-left: 0.5rem;"></i>
+                </a>
+                <div class="dropdown-content">
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        Who We Are
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        Our Mission
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        In the News
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        Awards & Recognition
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Programs Dropdown -->
+            <div class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-project-diagram nav-icon"></i>
+                    Programs
+                    <i class="fas fa-chevron-down" style="font-size: 0.8rem; margin-left: 0.5rem;"></i>
+                </a>
+                <div class="dropdown-content">
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        INDH Initiative
+                    </a>
+                    <a href="raports.html" class="dropdown-link active">
+                        <div class="dropdown-icon">
+                        <i class="fas fa-file-alt"></i> <!-- ملف نصي -->
+                        </div>
+                        Reports
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-mountain"></i>
+                        </div>
+                        Qimam Program
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        Tamuri Development
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        Dare Innovation Factory
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        Tanara Project
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        D.Lab Research
+                    </a>
+                </div>
+            </div>
+
+            <!-- members -->
+            <div class="nav-item">
+                <a href="../pages/office_members.html" class="nav-link">
+                    <i class="fas fa-users nav-icon"></i> <!-- أيقونة المستخدمين -->
+                    Office members
+                </a>
+            </div>
+            
+            <!-- Impact -->
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-chart-line nav-icon"></i>
+                    Our Impact
+                </a>
+            </div>
+            
+            <!-- Publications -->
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-book-open nav-icon"></i>
+                    Publications
+                </a>
+            </div>
+            
+            <!-- Get Involved Button -->
+            <a href="#" class="donate-btn">
+                <i class="fas fa-hands"></i>
+                Get Involved
+            </a>
+        </div>
+    </nav>
+
+     <!-- Hero Section -->
+    <section class="hero-section raport-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Reports & Publications</h1>
+            <p class="hero-subtitle">Transparency and Impact - Our commitment to openness and accountability</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="reports-section">
+        <div class="reports-intro">
+            <h2 class="section-title">Our Financial Transparency</h2>
+            <p class="section-description">
+                At Together We Give, we believe in complete transparency. All our financial reports, 
+                project updates, and impact assessments are publicly available. We're committed to 
+                showing exactly how your donations are making a difference across Morocco.
+            </p>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="category-filter">
+            <button class="filter-btn active" data-category="all">
+                <i class="fas fa-layer-group"></i>
+                All Reports
+            </button>
+            <button class="filter-btn" data-category="financial">
+                <i class="fas fa-file-invoice-dollar"></i>
+                Financial Reports
+            </button>
+            <button class="filter-btn" data-category="monthly">
+                <i class="fas fa-calendar-alt"></i>
+                Monthly Updates
+            </button>
+            <button class="filter-btn" data-category="annual">
+                <i class="fas fa-chart-line"></i>
+                Annual Reports
+            </button>
+            <button class="filter-btn" data-category="emergency">
+                <i class="fas fa-ambulance"></i>
+                Emergency Interventions
+            </button>
+            <button class="filter-btn" data-category="projects">
+                <i class="fas fa-project-diagram"></i>
+                Project Reports
+            </button>
+        </div>
+
+        <!-- Reports Grid -->
+        <div class="reports-grid" id="reportsGrid">
+            <!-- Financial Report 1 -->
+            <div class="report-card category-financial">
+                <div class="report-header">
+                    <div class="report-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <span class="report-category">Financial Report</span>
+                </div>
+                <div class="report-body">
+                    <h3 class="report-title">Q4 2023 Financial Statement</h3>
+                    <p class="report-description">
+                        Comprehensive financial report covering income, expenses, and fund allocation 
+                        for the last quarter of 2023. Includes donor contributions analysis and 
+                        administrative cost breakdown.
+                    </p>
+                    
+                    <div class="report-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Dec 31, 2023</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>24 Pages</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>12 Charts</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="report-highlights">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Total donations: $245,000</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>92% directly to programs</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>8% administrative costs</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="report-footer">
+                    <div class="report-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-download"></i>
+                            <span>1,245 Downloads</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-eye"></i>
+                            <span>3,842 Views</span>
+                        </div>
+                    </div>
+                    <div class="report-actions">
+                        <a href="#" class="report-btn btn-view">
+                            <i class="fas fa-eye"></i>
+                            View Online
+                        </a>
+                        <a href="#" class="report-btn btn-download">
+                            <i class="fas fa-download"></i>
+                            Download PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly Report -->
+            <div class="report-card category-monthly">
+                <div class="report-header">
+                    <div class="report-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <span class="report-category">Monthly Report</span>
+                </div>
+                <div class="report-body">
+                    <h3 class="report-title">January 2024 Activities Report</h3>
+                    <p class="report-description">
+                        Monthly update on charity activities, distributions, and community engagements. 
+                        Includes volunteer activities, food distribution statistics, and family assistance programs.
+                    </p>
+                    
+                    <div class="report-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Feb 5, 2024</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>18 Pages</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-users"></i>
+                            <span>12 Projects</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="report-highlights">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>1,200 families assisted</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>45 tons of food distributed</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>320 volunteer hours</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="report-footer">
+                    <div class="report-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-download"></i>
+                            <span>892 Downloads</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-eye"></i>
+                            <span>2,415 Views</span>
+                        </div>
+                    </div>
+                    <div class="report-actions">
+                        <a href="#" class="report-btn btn-view">
+                            <i class="fas fa-eye"></i>
+                            View Online
+                        </a>
+                        <a href="#" class="report-btn btn-download">
+                            <i class="fas fa-download"></i>
+                            Download PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Annual Report -->
+            <div class="report-card category-annual">
+                <div class="report-header">
+                    <div class="report-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <span class="report-category">Annual Report</span>
+                </div>
+                <div class="report-body">
+                    <h3 class="report-title">Annual Report 2023</h3>
+                    <p class="report-description">
+                        Complete annual overview including financial performance, program impact, 
+                        success stories, and strategic goals for the upcoming year. Features 
+                        detailed impact metrics and donor recognition.
+                    </p>
+                    
+                    <div class="report-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Jan 15, 2024</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>48 Pages</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>28 Charts</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="report-highlights">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>$1.2M total donations</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>15,000+ families helped</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>94% program efficiency</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="report-footer">
+                    <div class="report-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-download"></i>
+                            <span>3,142 Downloads</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-eye"></i>
+                            <span>8,756 Views</span>
+                        </div>
+                    </div>
+                    <div class="report-actions">
+                        <a href="#" class="report-btn btn-view">
+                            <i class="fas fa-eye"></i>
+                            View Online
+                        </a>
+                        <a href="#" class="report-btn btn-download">
+                            <i class="fas fa-download"></i>
+                            Download PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Intervention -->
+            <div class="report-card category-emergency">
+                <div class="report-header">
+                    <div class="report-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <span class="report-category">Emergency Report</span>
+                </div>
+                <div class="report-body">
+                    <h3 class="report-title">Earthquake Relief - Al Haouz Region</h3>
+                    <p class="report-description">
+                        Emergency response report following the earthquake in Al Haouz region. 
+                        Details immediate relief efforts, supplies distribution, and coordination 
+                        with local authorities and international partners.
+                    </p>
+                    
+                    <div class="report-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Sep 15, 2023</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>32 Pages</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-first-aid"></i>
+                            <span>Emergency</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="report-highlights">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Emergency tents: 850 units</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Food packages: 5,000</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Medical supplies: 3 tons</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="report-footer">
+                    <div class="report-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-download"></i>
+                            <span>4,231 Downloads</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-eye"></i>
+                            <span>12,845 Views</span>
+                        </div>
+                    </div>
+                    <div class="report-actions">
+                        <a href="#" class="report-btn btn-view">
+                            <i class="fas fa-eye"></i>
+                            View Online
+                        </a>
+                        <a href="#" class="report-btn btn-download">
+                            <i class="fas fa-download"></i>
+                            Download PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Report -->
+            <div class="report-card category-projects">
+                <div class="report-header">
+                    <div class="report-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <span class="report-category">Project Report</span>
+                </div>
+                <div class="report-body">
+                    <h3 class="report-title">"Education for All" Program 2023</h3>
+                    <p class="report-description">
+                        Comprehensive report on our education initiative providing school supplies, 
+                        uniforms, and tutoring for underprivileged children across rural Morocco. 
+                        Includes student success stories and program outcomes.
+                    </p>
+                    
+                    <div class="report-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Nov 30, 2023</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>36 Pages</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Education</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="report-highlights">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>1,500 students supported</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>12 schools equipped</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>95% attendance rate</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="report-footer">
+                    <div class="report-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-download"></i>
+                            <span>2,187 Downloads</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-eye"></i>
+                            <span>6,543 Views</span>
+                        </div>
+                    </div>
+                    <div class="report-actions">
+                        <a href="#" class="report-btn btn-view">
+                            <i class="fas fa-eye"></i>
+                            View Online
+                        </a>
+                        <a href="#" class="report-btn btn-download">
+                            <i class="fas fa-download"></i>
+                            Download PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial Report 2 -->
+            <div class="report-card category-financial">
+                <div class="report-header">
+                    <div class="report-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <span class="report-category">Financial Report</span>
+                </div>
+                <div class="report-body">
+                    <h3 class="report-title">Audited Financial Statements 2023</h3>
+                    <p class="report-description">
+                        Independently audited financial statements providing complete transparency 
+                        on income sources, expenditure allocation, and financial health of the 
+                        organization. Certified by external auditors.
+                    </p>
+                    
+                    <div class="report-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Mar 1, 2024</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>52 Pages</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-audit"></i>
+                            <span>Audited</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="report-highlights">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Clean audit opinion</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Full compliance</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>0% financial irregularities</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="report-footer">
+                    <div class="report-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-download"></i>
+                            <span>1,876 Downloads</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-eye"></i>
+                            <span>4,923 Views</span>
+                        </div>
+                    </div>
+                    <div class="report-actions">
+                        <a href="#" class="report-btn btn-view">
+                            <i class="fas fa-eye"></i>
+                            View Online
+                        </a>
+                        <a href="#" class="report-btn btn-download">
+                            <i class="fas fa-download"></i>
+                            Download PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="reports-stats">
+            <div class="stats-card">
+                <div class="stats-icon">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+                <h3 class="stats-number">48+</h3>
+                <p class="stats-label">Published Reports</p>
+            </div>
+            <div class="stats-card">
+                <div class="stats-icon">
+                    <i class="fas fa-download"></i>
+                </div>
+                <h3 class="stats-number">45K+</h3>
+                <p class="stats-label">Total Downloads</p>
+            </div>
+            <div class="stats-card">
+                <div class="stats-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3 class="stats-number">125K+</h3>
+                <p class="stats-label">Report Views</p>
+            </div>
+            <div class="stats-card">
+                <div class="stats-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3 class="stats-number">36+</h3>
+                <p class="stats-label">Monthly Updates</p>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="reports-cta">
+            <div class="cta-content">
+                <h2 class="cta-title">Stay Informed About Our Impact</h2>
+                <p class="cta-description">
+                    Subscribe to receive our latest reports, financial updates, and impact assessments 
+                    directly in your inbox. Be the first to know how your support is changing lives.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#" class="cta-btn btn-primary">
+                        <i class="fas fa-envelope"></i>
+                        Subscribe to Updates
+                    </a>
+                    <a href="mailto:reports@togetherwegive.org" class="cta-btn btn-secondary">
+                        <i class="fas fa-question-circle"></i>
+                        Request Specific Report
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="main-footer">
+        <!-- Wave Separator -->
+        <div class="footer-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+            </svg>
+        </div>
+
+        <!-- Main Footer Content -->
+        <div class="footer-content">
+            <!-- Top Section -->
+            <div class="footer-top">
+                <!-- Logo and Description -->
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="../assets/images/image.png" width="70" alt="Together We Give Logo">
+                        <span class="footer-logo-text">Together We Give</span>
+                    </div>
+                    <p class="footer-description">
+                        A humanitarian charity association dedicated to supporting children and families in need across the Kingdom of Morocco. We provide financial assistance, food supplies, and educational support.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-links">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-menu">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Our Programs</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Office members</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Impact Stories</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Volunteer</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Programs -->
+                <div class="footer-links">
+                    <h3 class="footer-title">Our Programs</h3>
+                    <ul class="footer-menu">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> INDH Initiative</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Qimam Program</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Tamuri Development</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Dare Innovation Factory</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Tanara Project</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> D.Lab Research</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-contact">
+                    <h3 class="footer-title">Contact Us</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>DR EL BAIDA AHMAR LGLALCHA, Taroudant, Morocco</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+212 5 37 20 00 00</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@togetherwegive.org</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon - Fri: 9:00 AM - 6:00 PM</span>
+                        </li>
+                    </ul>
+                    
+                    <!-- Newsletter -->
+                    <div class="newsletter">
+                        <h4>Stay Updated</h4>
+                        <p>Subscribe to our newsletter for latest updates</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom Section -->
+            <div class="footer-bottom">
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <span>Secure Donations:</span>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa" title="Visa"></i>
+                        <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+                        <i class="fab fa-cc-paypal" title="PayPal"></i>
+                        <i class="fab fa-cc-amazon-pay" title="Amazon Pay"></i>
+                        <i class="fas fa-university" title="Bank Transfer"></i>
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="copyright">
+                    <p>&copy; <span id="currentYear"></span> Together We Give. All rights reserved.</p>
+                    <div class="legal-links">
+                        <a href="#">Privacy Policy</a>
+                        <span>•</span>
+                        <a href="#">Terms of Service</a>
+                        <span>•</span>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                </div>
+
+                <!-- Back to Top -->
+                <button class="back-to-top" aria-label="Back to top">
+                    <i class="fas fa-arrow-up"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+    <!-- script js -->
+    <script src="../assets/js/main.js"></script>
+     <script>
+        // Category Filter Functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const reportCards = document.querySelectorAll('.report-card');
+        const reportsGrid = document.getElementById('reportsGrid');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const category = button.getAttribute('data-category');
+                
+                // Filter reports
+                reportCards.forEach(card => {
+                    if (category === 'all' || card.classList.contains(`category-${category}`)) {
+                        card.style.display = 'flex';
+                        card.style.animation = 'fadeInUp 0.5s ease-out';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Download counter simulation
+        const downloadButtons = document.querySelectorAll('.btn-download');
+        
+        downloadButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Find the download count in the same card
+                const card = this.closest('.report-card');
+                const downloadStat = card.querySelector('.stat-item:nth-child(1) span');
+                
+                // Extract current count and increment
+                const currentCount = parseInt(downloadStat.textContent.replace(/,/g, ''));
+                const newCount = currentCount + 1;
+                
+                // Format with commas
+                downloadStat.textContent = newCount.toLocaleString() + ' Downloads';
+                
+                // Show notification
+                showNotification('Report download has started. Thank you for your interest!');
+            });
+        });
+
+        // View counter simulation
+        const viewButtons = document.querySelectorAll('.btn-view');
+        
+        viewButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Find the view count in the same card
+                const card = this.closest('.report-card');
+                const viewStat = card.querySelector('.stat-item:nth-child(2) span');
+                
+                // Extract current count and increment
+                const currentCount = parseInt(viewStat.textContent.replace(/,/g, ''));
+                const newCount = currentCount + 1;
+                
+                // Format with commas
+                viewStat.textContent = newCount.toLocaleString() + ' Views';
+                
+                // Show notification
+                showNotification('Opening report in new tab...');
+                
+                // In real implementation, you would open the report here
+                // window.open('report-url.pdf', '_blank');
+            });
+        });
+
+        // Notification function
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <div style="position: fixed; top: 20px; right: 20px; background: var(--charity-teal); 
+                     color: white; padding: 1rem 1.5rem; border-radius: var(--border-radius-md); 
+                     box-shadow: var(--shadow-xl); z-index: 1000; transform: translateX(120%); 
+                     transition: transform 0.3s ease;">
+                    ${message}
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => {
+                notification.querySelector('div').style.transform = 'translateX(0)';
+            }, 10);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.querySelector('div').style.transform = 'translateX(120%)';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Subscribe button functionality
+        document.querySelector('.btn-primary').addEventListener('click', function(e) {
+            e.preventDefault();
+            const email = prompt('Please enter your email address to subscribe to our reports:');
+            if (email && validateEmail(email)) {
+                showNotification(`Thank you! You've been subscribed with: ${email}`);
+            } else if (email) {
+                showNotification('Please enter a valid email address.');
+            }
+        });
+
+        // Helper function to validate email
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Request report button functionality
+        document.querySelector('.btn-secondary').addEventListener('click', function(e) {
+            e.preventDefault();
+            showNotification('Opening email client to request reports...');
+            // In real implementation, this would open mailto link
+        });
+
+        // Initialize with all reports showing
+        window.addEventListener('load', () => {
+            // Add staggered animation delay
+            const cards = document.querySelectorAll('.report-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${0.1 + (index * 0.1)}s`;
+            });
+        });
+    </script>
+</body>
+</html>

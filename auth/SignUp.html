@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Together We Give</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== REGISTRATION PAGE STYLES ===== */
+        :root {
+            /* Charity Theme Colors */
+            --charity-blue: #1a5f7a;
+            --charity-teal: #2a9d8f;
+            --charity-gold: #e9c46a;
+            --charity-coral: #f4a261;
+            --charity-sienna: #e76f51;
+            
+            /* Light Theme Colors */
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #6c757d;
+            --text-dark: #343a40;
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--charity-blue) 0%, var(--charity-teal) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--charity-coral) 0%, var(--charity-sienna) 100%);
+            --gradient-light: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.16);
+            --shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.2);
+            
+            /* Borders */
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 16px;
+            --border-radius-xl: 20px;
+            --border-radius-full: 50px;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-base: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Container that takes full width */
+        .register-page-container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* Left Side - Image/Branding */
+        .register-left {
+            flex: 1.2;
+            background: var(--gradient-primary);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .register-left::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" opacity="0.05"><path d="M40,100 Q100,40 160,100 Q100,160 40,100" fill="white"/></svg>') repeat;
+            background-size: 200px;
+            animation: floatBackground 60s linear infinite;
+        }
+
+        @keyframes floatBackground {
+            0% { background-position: 0 0; }
+            100% { background-position: 200px 200px; }
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .logo-large {
+            margin-bottom: 2.5rem;
+        }
+
+        .logo-large img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.2));
+            animation: floatLogo 3s ease-in-out infinite;
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .brand-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            line-height: 1.1;
+        }
+
+        .brand-subtitle {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .benefits-list {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 2rem;
+        }
+
+        .benefits-list h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .benefits-list ul {
+            list-style: none;
+        }
+
+        .benefits-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+            color: var(--white);
+        }
+
+        .benefits-list i {
+            color: var(--charity-gold);
+            font-size: 1.2rem;
+            min-width: 24px;
+        }
+
+        /* Right Side - Registration Form */
+        .register-right {
+            flex: 1;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            min-height: 100vh;
+            overflow-y: auto;
+        }
+
+        .register-form-container {
+            width: 100%;
+            max-width: 480px;
+            padding: 2.5rem;
+            background: var(--white);
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--medium-gray);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--charity-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: var(--dark-gray);
+            font-size: 1.05rem;
+        }
+
+        /* Two Column Layout for Name Fields */
+        .name-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .register-form {
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .required {
+            color: var(--charity-sienna);
+            margin-left: 3px;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3.2rem;
+            border: 2px solid var(--medium-gray);
+            border-radius: var(--border-radius-md);
+            font-size: 1rem;
+            color: var(--text-dark);
+            background: var(--white);
+            transition: all var(--transition-fast);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--charity-teal);
+            box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.15);
+        }
+
+        .form-input::placeholder {
+            color: var(--dark-gray);
+            opacity: 0.7;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--charity-teal);
+            font-size: 1.1rem;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: color var(--transition-fast);
+            font-size: 1.1rem;
+            padding: 0.25rem;
+        }
+
+        .password-toggle:hover {
+            color: var(--charity-teal);
+        }
+
+        /* Password Strength Meter */
+        .password-strength {
+            margin-top: 0.5rem;
+        }
+
+        .strength-meter {
+            height: 6px;
+            background: var(--medium-gray);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 3px;
+            transition: all var(--transition-base);
+        }
+
+        .strength-text {
+            font-size: 0.85rem;
+            color: var(--dark-gray);
+        }
+
+        /* Account Type Selection */
+        .account-type {
+            margin-bottom: 2rem;
+        }
+
+        .type-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .type-option {
+            position: relative;
+        }
+
+        .type-input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .type-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem 0.5rem;
+            border: 2px solid var(--medium-gray);
+            border-radius: var(--border-radius-md);
+            background: var(--white);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-align: center;
+            height: 100%;
+        }
+
+        .type-label:hover {
+            border-color: var(--charity-teal);
+            transform: translateY(-2px);
+        }
+
+        .type-input:checked + .type-label {
+            border-color: var(--charity-teal);
+            background: rgba(42, 157, 143, 0.05);
+            box-shadow: 0 0 0 2px rgba(42, 157, 143, 0.1);
+        }
+
+        .type-icon {
+            font-size: 1.5rem;
+            color: var(--charity-teal);
+            margin-bottom: 0.5rem;
+        }
+
+        .type-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .type-desc {
+            font-size: 0.8rem;
+            color: var(--dark-gray);
+            margin-top: 0.25rem;
+        }
+
+        /* Terms & Conditions */
+        .terms-group {
+            margin-bottom: 2rem;
+        }
+
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .terms-input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--charity-teal);
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+
+        .terms-label {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .terms-link {
+            color: var(--charity-teal);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color var(--transition-fast);
+        }
+
+        .terms-link:hover {
+            color: var(--charity-blue);
+            text-decoration: underline;
+        }
+
+        /* Register Button */
+        .register-button {
+            width: 100%;
+            padding: 1.1rem;
+            background: var(--gradient-primary);
+            color: var(--white);
+            border: none;
+            border-radius: var(--border-radius-md);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(26, 95, 122, 0.2);
+        }
+
+        .register-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 95, 122, 0.3);
+        }
+
+        .register-button:active {
+            transform: translateY(0);
+        }
+
+        .register-button.loading {
+            opacity: 0.8;
+            cursor: not-allowed;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--medium-gray);
+        }
+
+        .divider span {
+            padding: 0 1rem;
+            background: var(--white);
+        }
+
+        /* Social Registration */
+        .social-register {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-button {
+            padding: 0.9rem;
+            border: 2px solid var(--medium-gray);
+            border-radius: var(--border-radius-md);
+            background: var(--white);
+            color: var(--text-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .social-button:hover {
+            border-color: var(--charity-teal);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .social-button.google i {
+            color: #DB4437;
+        }
+
+        .social-button.facebook i {
+            color: #4267B2;
+        }
+
+        /* Footer Links */
+        .form-footer {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .login-link {
+            color: var(--text-dark);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .login-link a {
+            color: var(--charity-teal);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color var(--transition-fast);
+        }
+
+        .login-link a:hover {
+            color: var(--charity-blue);
+            text-decoration: underline;
+        }
+
+        .guest-link {
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+        }
+
+        .guest-link a {
+            color: var(--charity-teal);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color var(--transition-fast);
+        }
+
+        .guest-link a:hover {
+            color: var(--charity-blue);
+            text-decoration: underline;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-xl);
+            border-left: 4px solid var(--charity-teal);
+            transform: translateX(120%);
+            transition: transform var(--transition-base);
+            z-index: 1000;
+            max-width: 350px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            border-left-color: var(--charity-sienna);
+        }
+
+        .notification.success {
+            border-left-color: var(--charity-teal);
+        }
+
+        /* Responsive Design - Tablet */
+        @media (max-width: 1024px) {
+            .register-page-container {
+                flex-direction: column;
+                min-height: auto;
+            }
+            
+            .register-left {
+                min-height: 60vh;
+                padding: 3rem 2rem;
+            }
+            
+            .register-right {
+                min-height: auto;
+                padding: 3rem 2rem;
+            }
+            
+            .brand-title {
+                font-size: 2.8rem;
+            }
+            
+            .brand-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .register-form-container {
+                max-width: 500px;
+            }
+        }
+
+        /* Responsive Design - Mobile */
+        @media (max-width: 768px) {
+            .register-left {
+                padding: 2rem 1.5rem;
+                min-height: 50vh;
+            }
+            
+            .register-right {
+                padding: 2rem 1.5rem;
+            }
+            
+            .brand-title {
+                font-size: 2.2rem;
+            }
+            
+            .brand-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .logo-large img {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .register-form-container {
+                padding: 2rem;
+            }
+            
+            .form-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .name-fields {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
+            
+            .type-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-register {
+                grid-template-columns: 1fr;
+            }
+            
+            .benefits-list {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Responsive Design - Small Mobile */
+        @media (max-width: 480px) {
+            .register-left {
+                padding: 1.5rem 1rem;
+                min-height: 45vh;
+            }
+            
+            .register-right {
+                padding: 1.5rem 1rem;
+            }
+            
+            .register-form-container {
+                padding: 1.5rem;
+            }
+            
+            .brand-title {
+                font-size: 1.8rem;
+            }
+            
+            .logo-large img {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .form-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .form-input {
+                padding: 0.875rem 0.875rem 0.875rem 2.8rem;
+            }
+            
+            .input-icon {
+                left: 0.875rem;
+            }
+        }
+
+        /* Small height screens */
+        @media (max-height: 700px) and (min-width: 1025px) {
+            .register-left {
+                padding: 1.5rem;
+            }
+            
+            .register-right {
+                padding: 1.5rem;
+            }
+            
+            .brand-title {
+                font-size: 2.4rem;
+            }
+            
+            .brand-subtitle {
+                font-size: 1.1rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .benefits-list {
+                margin-top: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .register-form-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+    
+    <div class="register-page-container">
+        <!-- Left Side - Branding & Welcome -->
+        <div class="register-left">
+            <div class="brand-content">
+                <div class="logo-large">
+                    <img src="../assets/images/logo.ico" alt="Together We Give Logo">
+                </div>
+                
+                <h1 class="brand-title">Together We Give</h1>
+                <p class="brand-subtitle">Join Our Community of Compassionate Donors in Morocco</p>
+                
+                <div class="benefits-list">
+                    <h3>Member Benefits</h3>
+                    <ul>
+                        <li>
+                            <i class="fas fa-chart-pie"></i>
+                            <span>Track your donations and impact</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Get notified about charity events</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-award"></i>
+                            <span>Receive recognition for contributions</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <span>Access exclusive volunteering opportunities</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-file-invoice"></i>
+                            <span>Download donation receipts & certificates</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Side - Registration Form -->
+        <div class="register-right">
+            <div class="register-form-container">
+                <div class="form-header">
+                    <h1>Create Account</h1>
+                    <p>Join our charity community and start making a difference today</p>
+                </div>
+                
+                <form class="register-form" id="registerForm">
+                    <!-- Name Fields -->
+                    <div class="name-fields">
+                        <div class="form-group">
+                            <label class="form-label" for="firstName">
+                                First Name <span class="required">*</span>
+                            </label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="firstName" class="form-input" placeholder="John" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="lastName">
+                                Last Name <span class="required">*</span>
+                            </label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="lastName" class="form-input" placeholder="Doe" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label class="form-label" for="email">
+                            Email Address <span class="required">*</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="email" class="form-input" placeholder="your.email@example.com" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Phone -->
+                    <div class="form-group">
+                        <label class="form-label" for="phone">
+                            Phone Number <span class="required">*</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-phone input-icon"></i>
+                            <input type="tel" id="phone" class="form-input" placeholder="+212 600 000 000" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label class="form-label" for="password">
+                            Password <span class="required">*</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="password" class="form-input" placeholder="Create a strong password" required>
+                            <button type="button" class="password-toggle" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-meter">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                            <div class="strength-text" id="strengthText">Password strength: Very weak</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Confirm Password -->
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">
+                            Confirm Password <span class="required">*</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="confirmPassword" class="form-input" placeholder="Re-enter your password" required>
+                            <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-match" id="passwordMatch"></div>
+                    </div>
+                    
+                    <!-- Account Type -->
+                    <div class="form-group account-type">
+                        <label class="form-label">
+                            Account Type <span class="required">*</span>
+                        </label>
+                        <div class="type-options">
+                            <div class="type-option">
+                                <input type="radio" name="accountType" id="donor" value="donor" class="type-input" checked>
+                                <label for="donor" class="type-label">
+                                    <i class="fas fa-heart type-icon"></i>
+                                    <span class="type-name">Donor</span>
+                                    <span class="type-desc">Make donations & track impact</span>
+                                </label>
+                            </div>
+                            
+                            <div class="type-option">
+                                <input type="radio" name="accountType" id="volunteer" value="volunteer" class="type-input">
+                                <label for="volunteer" class="type-label">
+                                    <i class="fas fa-hands-helping type-icon"></i>
+                                    <span class="type-name">Volunteer</span>
+                                    <span class="type-desc">Participate in charity activities</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Terms & Conditions -->
+                    <div class="form-group terms-group">
+                        <div class="terms-checkbox">
+                            <input type="checkbox" id="terms" class="terms-input" required>
+                            <label for="terms" class="terms-label">
+                                I agree to the <a href="#" class="terms-link">Terms of Service</a> and 
+                                <a href="#" class="terms-link">Privacy Policy</a>. I understand that my information 
+                                will be used in accordance with the charity's data protection policies.
+                                <span class="required">*</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Newsletter -->
+                    <div class="form-group">
+                        <div class="terms-checkbox">
+                            <input type="checkbox" id="newsletter" class="terms-input" checked>
+                            <label for="newsletter" class="terms-label">
+                                Yes, I would like to receive updates about charity events, success stories, 
+                                and opportunities to help. I can unsubscribe at any time.
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="register-button" id="registerBtn">
+                        <i class="fas fa-user-plus"></i>
+                        Create Account
+                    </button>
+                </form>
+                
+                <div class="divider">
+                    <span>Or sign up with</span>
+                </div>
+                
+                <div class="social-register">
+                    <button type="button" class="social-button google" id="googleRegister">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </button>
+                    <button type="button" class="social-button facebook" id="facebookRegister">
+                        <i class="fab fa-facebook-f"></i>
+                        Facebook
+                    </button>
+                </div>
+                
+                <div class="form-footer">
+                    <p class="login-link">
+                        Already have an account? <a href="login.html">Sign in here</a>
+                    </p>
+                    <p class="guest-link">
+                        Just looking around? <a href="../index.php">Continue as guest</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const registerForm = document.getElementById('registerForm');
+        const firstNameInput = document.getElementById('firstName');
+        const lastNameInput = document.getElementById('lastName');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const togglePasswordBtn = document.getElementById('togglePassword');
+        const toggleConfirmPasswordBtn = document.getElementById('toggleConfirmPassword');
+        const registerBtn = document.getElementById('registerBtn');
+        const notification = document.getElementById('notification');
+        const strengthFill = document.getElementById('strengthFill');
+        const strengthText = document.getElementById('strengthText');
+        const passwordMatch = document.getElementById('passwordMatch');
+        const googleRegisterBtn = document.getElementById('googleRegister');
+        const facebookRegisterBtn = document.getElementById('facebookRegister');
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Toggle password visibility
+        function setupPasswordToggle(inputId, buttonId) {
+            const input = document.getElementById(inputId);
+            const button = document.getElementById(buttonId);
+            
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        }
+
+        setupPasswordToggle('password', 'togglePassword');
+        setupPasswordToggle('confirmPassword', 'toggleConfirmPassword');
+
+        // Check password strength
+        function checkPasswordStrength(password) {
+            let score = 0;
+            let messages = [];
+            
+            // Length check
+            if (password.length >= 8) score += 1;
+            if (password.length >= 12) score += 1;
+            
+            // Complexity checks
+            if (/[A-Z]/.test(password)) score += 1;
+            if (/[a-z]/.test(password)) score += 1;
+            if (/[0-9]/.test(password)) score += 1;
+            if (/[^A-Za-z0-9]/.test(password)) score += 1;
+            
+            // Determine strength level
+            let strength = '';
+            let percentage = 0;
+            let color = '';
+            
+            if (score <= 2) {
+                strength = 'Very weak';
+                percentage = 25;
+                color = '#e76f51'; // Red
+            } else if (score <= 3) {
+                strength = 'Weak';
+                percentage = 40;
+                color = '#f4a261'; // Orange
+            } else if (score <= 4) {
+                strength = 'Good';
+                percentage = 60;
+                color = '#e9c46a'; // Yellow
+            } else if (score <= 5) {
+                strength = 'Strong';
+                percentage = 80;
+                color = '#2a9d8f'; // Teal
+            } else {
+                strength = 'Very strong';
+                percentage = 100;
+                color = '#1a5f7a'; // Blue
+            }
+            
+            return { strength, percentage, color };
+        }
+
+        // Update password strength display
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            const { strength, percentage, color } = checkPasswordStrength(password);
+            
+            strengthFill.style.width = percentage + '%';
+            strengthFill.style.backgroundColor = color;
+            strengthText.textContent = `Password strength: ${strength}`;
+            strengthText.style.color = color;
+            
+            // Check password match
+            checkPasswordMatch();
+        });
+
+        // Check if passwords match
+        function checkPasswordMatch() {
+            const password = passwordInput.value;
+            const confirm = confirmPasswordInput.value;
+            
+            if (confirm === '') {
+                passwordMatch.textContent = '';
+                return;
+            }
+            
+            if (password === confirm) {
+                passwordMatch.textContent = '✓ Passwords match';
+                passwordMatch.style.color = '#2a9d8f';
+            } else {
+                passwordMatch.textContent = '✗ Passwords do not match';
+                passwordMatch.style.color = '#e76f51';
+            }
+        }
+
+        confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+
+        // Validate phone number (Moroccan format)
+        function validatePhone(phone) {
+            // Accepts Moroccan numbers: +212 X XX XX XX XX, 06 XX XX XX XX, 07 XX XX XX XX
+            const phoneRegex = /^(\+212|0)([5-7]\d{8})$/;
+            return phoneRegex.test(phone.replace(/\s/g, ''));
+        }
+
+        // Form submission
+        registerForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const firstName = firstNameInput.value.trim();
+            const lastName = lastNameInput.value.trim();
+            const email = emailInput.value.trim();
+            const phone = phoneInput.value.trim();
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+            const accountType = document.querySelector('input[name="accountType"]:checked').value;
+            const termsAccepted = document.getElementById('terms').checked;
+            const newsletter = document.getElementById('newsletter').checked;
+            
+            // Validation
+            const errors = [];
+            
+            if (!firstName || !lastName) {
+                errors.push('Please enter your first and last name.');
+            }
+            
+            if (!validateEmail(email)) {
+                errors.push('Please enter a valid email address.');
+            }
+            
+            if (!validatePhone(phone)) {
+                errors.push('Please enter a valid Moroccan phone number (e.g., +212 600 000 000 or 06 00 00 00 00).');
+            }
+            
+            if (password.length < 8) {
+                errors.push('Password must be at least 8 characters long.');
+            }
+            
+            if (password !== confirmPassword) {
+                errors.push('Passwords do not match.');
+            }
+            
+            const { strength } = checkPasswordStrength(password);
+            if (strength === 'Very weak' || strength === 'Weak') {
+                errors.push('Please use a stronger password.');
+            }
+            
+            if (!termsAccepted) {
+                errors.push('You must agree to the Terms of Service and Privacy Policy.');
+            }
+            
+            // Show errors if any
+            if (errors.length > 0) {
+                showNotification(errors.join(' '), 'error');
+                return;
+            }
+            
+            // Set loading state
+            const originalText = registerBtn.innerHTML;
+            registerBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            registerBtn.classList.add('loading');
+            registerBtn.disabled = true;
+            
+            try {
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // In real application, this would be an API call
+                const userData = {
+                    firstName,
+                    lastName,
+                    email,
+                    phone,
+                    accountType,
+                    newsletter,
+                    timestamp: new Date().toISOString()
+                };
+                
+                console.log('Registration data:', userData);
+                
+                // Simulate successful registration
+                showNotification('Account created successfully! Welcome to Together We Give.', 'success');
+                
+                // Redirect to login or dashboard after successful registration
+                setTimeout(() => {
+                    window.location.href='login.html?registered=true';
+                }, 1500);
+                
+            } catch (error) {
+                showNotification('Registration failed. Please try again.', 'error');
+                console.error('Registration error:', error);
+            } finally {
+                // Reset button state
+                registerBtn.innerHTML = originalText;
+                registerBtn.classList.remove('loading');
+                registerBtn.disabled = false;
+            }
+        });
+
+        // Social registration
+        googleRegisterBtn.addEventListener('click', function() {
+            showNotification('Google registration would be implemented here');
+            // Implement Google OAuth registration
+        });
+
+        facebookRegisterBtn.addEventListener('click', function() {
+            showNotification('Facebook registration would be implemented here');
+            // Implement Facebook OAuth registration
+        });
+
+        // Terms & Privacy links
+        document.querySelectorAll('.terms-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const termType = this.textContent.includes('Terms') ? 'Terms of Service' : 'Privacy Policy';
+                showNotification(`${termType} page would open here`);
+            });
+        });
+
+        // Guest continue
+        document.querySelector('.guest-link a').addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.setItem('isGuest', 'true');
+            window.location.href='../index.php';
+        });
+
+        // Helper function to validate email
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Auto-focus first name input on page load
+        window.addEventListener('load', () => {
+            firstNameInput.focus();
+        });
+
+        // Enter key to submit form
+        registerForm.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const target = e.target;
+                if (target.type !== 'textarea' && !target.classList.contains('social-button')) {
+                    e.preventDefault();
+                    if (e.target.id === 'confirmPassword') {
+                        registerForm.dispatchEvent(new Event('submit'));
+                    }
+                }
+            }
+        });
+
+        // Phone number formatting
+        phoneInput.addEventListener('input', function(e) {
+            let value = this.value.replace(/\D/g, '');
+            
+            if (value.startsWith('212')) {
+                value = '+212 ' + value.substring(3);
+            } else if (value.startsWith('0')) {
+                value = '0' + value.substring(1);
+            }
+            
+            // Format: +212 600 000 000 or 06 00 00 00 00
+            if (value.length > 2) {
+                if (value.startsWith('+212')) {
+                    value = value.substring(0, 5) + ' ' + value.substring(5);
+                    if (value.length > 9) value = value.substring(0, 9) + ' ' + value.substring(9);
+                    if (value.length > 13) value = value.substring(0, 13) + ' ' + value.substring(13);
+                    if (value.length > 17) value = value.substring(0, 17);
+                } else {
+                    value = value.substring(0, 2) + ' ' + value.substring(2);
+                    if (value.length > 5) value = value.substring(0, 5) + ' ' + value.substring(5);
+                    if (value.length > 8) value = value.substring(0, 8) + ' ' + value.substring(8);
+                    if (value.length > 11) value = value.substring(0, 11) + ' ' + value.substring(11);
+                    if (value.length > 14) value = value.substring(0, 14);
+                }
+            }
+            
+            this.value = value;
+        });
+    </script>
+</body>
+</html>

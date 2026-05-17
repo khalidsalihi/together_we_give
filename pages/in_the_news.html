@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>In The News | Together We Give</title>
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <!-- style css -->
+       <style>
+        :root {
+            /* Charity Theme Colors */
+            --charity-blue: #1a5f7a;
+            --charity-teal: #2a9d8f;
+            --charity-gold: #e9c46a;
+            --charity-coral: #f4a261;
+            --charity-sienna: #e76f51;
+            
+            /* Light Theme Colors */
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #6c757d;
+            --text-dark: #343a40;
+            
+            /* Background Colors - Light Theme */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-card: #ffffff;
+            
+            /* Text Colors - Light Theme */
+            --text-primary: #1a1a1a;
+            --text-secondary: #404040;
+            --text-tertiary: #5a5a5a;
+            --text-muted: #6b7280;
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--charity-blue) 0%, var(--charity-teal) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--charity-coral) 0%, var(--charity-sienna) 100%);
+            --gradient-gold: linear-gradient(135deg, var(--charity-gold) 0%, #f4d35e 100%);
+            --gradient-light: linear-gradient(135deg, rgba(26, 95, 122, 0.1) 0%, rgba(42, 157, 143, 0.1) 100%);
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.16);
+            --shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.2);
+            
+            /* Borders */
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 16px;
+            --border-radius-xl: 20px;
+            --border-radius-full: 50px;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-base: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        /* Dark Theme Variables */
+        .dark-theme {
+            --charity-blue: #2a9d8f;
+            --charity-teal: #1a5f7a;
+            --charity-gold: #e9c46a;
+            --charity-coral: #f4a261;
+            --charity-sienna: #e76f51;
+            
+            /* Dark Theme Colors */
+            --white: #0a0a0a;
+            --light-gray: #1a1a1a;
+            --medium-gray: #2d2d2d;
+            --dark-gray: #a0a0a0;
+            --text-dark: #f5f5f5;
+            
+            /* Background Colors - Dark Theme */
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-surface: #2d2d2d;
+            --bg-card: #2d2d2d;
+            
+            /* Text Colors - Dark Theme */
+            --text-primary: #ffffff;
+            --text-secondary: #e0e0e0;
+            --text-tertiary: #c7c7c7;
+            --text-muted: #9ca3af;
+            
+            /* Gradients for Dark Theme */
+            --gradient-light: linear-gradient(135deg, rgba(42, 157, 143, 0.15) 0%, rgba(26, 95, 122, 0.15) 100%);
+            
+            /* Adjust shadows for dark mode */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color var(--transition-base), color var(--transition-base);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Hero Section */
+        .in-the-news-hero {
+            padding: 6rem 1.5rem 4rem;
+            background: linear-gradient(135deg, 
+                rgba(26, 95, 122, 0.95) 0%,
+                rgba(42, 157, 143, 0.9) 100%);
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 4rem;
+        }
+
+        .dark-theme .in-the-news-hero {
+            background: linear-gradient(135deg, 
+                rgba(26, 26, 26, 0.95) 0%,
+                rgba(45, 45, 45, 0.9) 100%);
+        }
+
+        .in-the-news-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M20,50 Q50,20 80,50 Q50,80 20,50" fill="white"/></svg>') repeat;
+            background-size: 150px;
+            animation: floatBackground 40s linear infinite;
+        }
+
+        @keyframes floatBackground {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-weight: 400;
+        }
+
+        /* News Categories */
+        .news-categories {
+            margin-bottom: 3rem;
+        }
+
+        .categories-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .category-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-surface);
+            border: 2px solid var(--medium-gray);
+            color: var(--text-secondary);
+            border-radius: var(--border-radius-full);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Featured News Section */
+        .featured-news {
+            margin-bottom: 5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .view-all {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--charity-teal);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all var(--transition-base);
+        }
+
+        .view-all:hover {
+            gap: 0.75rem;
+            color: var(--charity-blue);
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .featured-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-base);
+            border: 1px solid var(--medium-gray);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--charity-teal);
+        }
+
+        .featured-card.large {
+            grid-column: span 2;
+        }
+
+        .featured-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            background: var(--gradient-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--charity-teal);
+            font-size: 3rem;
+        }
+
+        .featured-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-category {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--border-radius-full);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+
+        .news-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .news-excerpt {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .news-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .read-more {
+            color: var(--charity-teal);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all var(--transition-base);
+        }
+
+        .read-more:hover {
+            color: var(--charity-blue);
+            gap: 0.75rem;
+        }
+
+        /* Latest News Grid */
+        .latest-news {
+            margin-bottom: 5rem;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+            border: 1px solid var(--medium-gray);
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--charity-teal);
+        }
+
+        .news-card-image {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+            background: var(--gradient-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--charity-teal);
+            font-size: 2.5rem;
+        }
+
+        .news-card-content {
+            padding: 1.5rem;
+        }
+
+        .news-card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .news-card-excerpt {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        /* Media Coverage Section */
+        .media-coverage {
+            margin-bottom: 5rem;
+            padding: 3rem;
+            background: var(--gradient-light);
+            border-radius: var(--border-radius-xl);
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .media-item {
+            background: var(--bg-surface);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+            transition: all var(--transition-base);
+            box-shadow: var(--shadow-md);
+            border: 1px solid transparent;
+        }
+
+        .media-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--charity-teal);
+        }
+
+        .media-logo {
+            height: 60px;
+            width: auto;
+            margin-bottom: 1.5rem;
+            filter: grayscale(100%);
+            opacity: 0.8;
+            transition: all var(--transition-base);
+        }
+
+        .media-item:hover .media-logo {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        .media-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .media-date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Press Releases */
+        .press-releases {
+            margin-bottom: 5rem;
+        }
+
+        .press-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .press-card {
+            background: var(--bg-surface);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--medium-gray);
+            transition: all var(--transition-base);
+        }
+
+        .press-card:hover {
+            border-color: var(--charity-teal);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .press-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .press-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .press-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .press-date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .press-summary {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .press-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--charity-teal);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all var(--transition-base);
+        }
+
+        .press-download:hover {
+            color: var(--charity-blue);
+            gap: 0.75rem;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            padding: 4rem 2rem;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--border-radius-xl);
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-theme .newsletter-section {
+            background: linear-gradient(135deg, 
+                rgba(26, 26, 26, 0.95) 0%,
+                rgba(45, 45, 45, 0.9) 100%);
+        }
+
+        .newsletter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><circle cx="50" cy="50" r="40" fill="white"/></svg>') repeat;
+            background-size: 100px;
+        }
+
+        .newsletter-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-description {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius-lg);
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .dark-theme .newsletter-input {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .newsletter-button {
+            padding: 1rem 2rem;
+            background: white;
+            color: var(--charity-blue);
+            border: none;
+            border-radius: var(--border-radius-lg);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dark-theme .newsletter-button {
+            background: var(--bg-surface);
+            color: var(--charity-teal);
+        }
+
+        .newsletter-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .theme-toggle {
+            width: 56px;
+            height: 30px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .theme-checkbox {
+            display: none;
+        }
+
+        .theme-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            transition: all var(--transition-base);
+            border-radius: 34px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-slider::before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            transition: all var(--transition-base);
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        .theme-checkbox:checked + .theme-slider::before {
+            transform: translateX(26px);
+            content: "🌙";
+            background: var(--bg-surface);
+        }
+
+        .theme-checkbox:not(:checked) + .theme-slider::before {
+            content: "☀️";
+            background: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .featured-card.large {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .in-the-news-hero {
+                padding: 4rem 1rem 3rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .categories-container {
+                justify-content: flex-start;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .media-coverage {
+                padding: 2rem;
+            }
+
+            .press-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .news-title {
+                font-size: 1.3rem;
+            }
+
+            .news-card-title {
+                font-size: 1.1rem;
+            }
+
+            .category-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .newsletter-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="announcement-content">
+            <div class="announcement-item">
+                <i class="fas fa-hands-helping"></i>
+                <span>Supporting families in need across Morocco</span>
+            </div>
+            <div class="announcement-item">
+                <i class="fas fa-heart"></i>
+                <span>Over 12,500 families helped since 2010</span>
+            </div>
+            <div class="announcement-item">
+                <i class="fas fa-users"></i>
+                <span>Join 850+ volunteers making a difference</span>
+            </div>
+            <div class="announcement-item">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Providing education support to 2,300+ children</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-navigation">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="logo-wrapper">
+                <img src="../assets/images/image.png" width="70" alt="Together We Give Logo" class="logo">
+            </div>
+            <div class="brand-identity">
+                <div class="brand-name">Together We Give</div>
+                <div class="brand-tagline">Humanitarian Charity Association</div>
+            </div>
+        </div>    
+        <!-- Right Controls -->
+        <div class="nav-controls">
+            <!-- Language Selector -->
+            <div class="continer_paron" style="display: flex;flex-direction: row; align-items: center; gap:12px;">
+                <div class="language-selector">
+                    <!-- <button class="lang-toggle">
+                        <div class="lang-flag us">EN</div>
+                        <span>English</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>
+                    </button>
+                    <div class="lang-dropdown">
+                        <div class="lang-option" onclick="changeLanguage('ar')">
+                            <div class="lang-flag ma"><img src="../assets/images/morocco.png" width="25" alt="drapo"></div>
+                            <span>العربية</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('en')">
+                            <div class="lang-flag us"><img src="../assets/images/usi.png" width="25" alt="drapo"></div>
+                            <span>English</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('fr')">
+                            <div class="lang-flag fr"><img src="../assets/images/france.png" width="25" alt="drapo"></div>
+                            <span>Français</span>
+                        </div>
+                    </div> -->
+                </div>
+                
+                <!-- Theme Toggle -->
+                <div class="theme-toggle">
+                    <input type="checkbox" id="themeToggle" class="theme-checkbox">
+                    <label for="themeToggle" class="theme-slider"></label>
+                </div>
+            </div>
+            
+            <!-- Auth Buttons -->
+            <div class="auth-section">
+                <a href="../auth/login.html" class="auth-btn btn-login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </a>
+                <a href="../auth/SignUp.html" class="auth-btn btn-signup">
+                    <i class="fas fa-user-plus"></i>
+                    Sign Up
+                </a>
+            </div>
+            
+            <!-- Mobile Toggle -->
+            <button class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Center Navigation -->
+                 <!-- Center Navigation -->
+        <div class="nav-center">
+            <!-- Home -->
+            <div class="nav-item">
+                <a href="../index.php" class="nav-link">
+                    <i class="fas fa-home nav-icon"></i>
+                    Home
+                </a>
+            </div>
+            
+            <!-- About Dropdown -->
+            <div class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-info-circle nav-icon"></i>
+                    About
+                    <i class="fas fa-chevron-down" style="font-size: 0.8rem; margin-left: 0.5rem;"></i>
+                </a>
+                <div class="dropdown-content">
+                    <a href="who_we_are.html" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        Who We Are
+                    </a>
+                    <a href="our_mission.html" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        Our Mission
+                    </a>
+                    <a href="in_the_news.html" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        In the News
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        Awards & Recognition
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Programs Dropdown -->
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-project-diagram nav-icon"></i>
+                    Programs
+                    <i class="fas fa-chevron-down" style="font-size: 0.8rem; margin-left: 0.5rem;"></i>
+                </a>
+                <div class="dropdown-content">
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        INDH Initiative
+                    </a>
+                    <a href="../dashboard/raports.html" class="dropdown-link">
+                        <div class="dropdown-icon">
+                        <i class="fas fa-file-alt"></i> <!-- ملف نصي -->
+                        </div>
+                        Reports
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-mountain"></i>
+                        </div>
+                        Qimam Program
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        Tamuri Development
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        Dare Innovation Factory
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        Tanara Project
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        D.Lab Research
+                    </a>
+                </div>
+            </div>
+
+            <!-- members -->
+            <div class="nav-item">
+                <a href="office_members.html" class="nav-link">
+                    <i class="fas fa-users nav-icon"></i> <!-- أيقونة المستخدمين -->
+                    Office members
+                </a>
+            </div>
+            
+            <!-- Impact -->
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-chart-line nav-icon"></i>
+                    Our Impact
+                </a>
+            </div>
+            
+            <!-- Publications -->
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-book-open nav-icon"></i>
+                    Publications
+                </a>
+            </div>
+            
+            <!-- Get Involved Button -->
+            <a href="#" class="donate-btn">
+                <i class="fas fa-hands"></i>
+                Get Involved
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="in-the-news-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">In The News</h1>
+            <p class="hero-subtitle">Stay updated with the latest news and stories about our impact</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- News Categories -->
+        <section class="news-categories">
+            <div class="section-header">
+                <h2 class="section-title">Browse by Category</h2>
+            </div>
+            <div class="categories-container">
+                <button class="category-btn active" data-category="all">
+                    <i class="fas fa-newspaper"></i> All News
+                </button>
+                <button class="category-btn" data-category="featured">
+                    <i class="fas fa-star"></i> Featured
+                </button>
+                <button class="category-btn" data-category="impact">
+                    <i class="fas fa-heart"></i> Impact Stories
+                </button>
+                <button class="category-btn" data-category="events">
+                    <i class="fas fa-calendar-alt"></i> Events
+                </button>
+                <button class="category-btn" data-category="partnerships">
+                    <i class="fas fa-handshake"></i> Partnerships
+                </button>
+                <button class="category-btn" data-category="reports">
+                    <i class="fas fa-chart-bar"></i> Annual Reports
+                </button>
+            </div>
+        </section>
+
+        <!-- Featured News -->
+        <section class="featured-news">
+            <div class="section-header">
+                <h2 class="section-title">Featured Stories</h2>
+                <a href="#" class="view-all">
+                    View All Featured
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="featured-grid">
+                <!-- Featured Story 1 -->
+                <article class="featured-card large">
+                    <div class="featured-image">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div class="featured-content">
+                        <span class="news-category">Impact Story</span>
+                        <h3 class="news-title">Transforming Lives in Rural Morocco: A Year of Progress</h3>
+                        <p class="news-excerpt">
+                            Discover how our sustainable community programs have impacted over 1,200 families across 
+                            remote villages in Morocco. From clean water initiatives to educational support, see the 
+                            real difference collective giving can make.
+                        </p>
+                        <div class="news-meta">
+                            <span class="news-date">
+                                <i class="far fa-calendar"></i> November 15, 2023
+                            </span>
+                            <a href="#" class="read-more">
+                                Read Full Story
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Featured Story 2 -->
+                <article class="featured-card">
+                    <div class="featured-image">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="featured-content">
+                        <span class="news-category" style="background: var(--gradient-accent);">Education</span>
+                        <h3 class="news-title">Scholarship Program Launches for 50 Underprivileged Students</h3>
+                        <p class="news-excerpt">
+                            Our new educational initiative provides full scholarships to deserving students, 
+                            ensuring access to quality education and breaking the cycle of poverty.
+                        </p>
+                        <div class="news-meta">
+                            <span class="news-date">
+                                <i class="far fa-calendar"></i> October 28, 2023
+                            </span>
+                            <a href="#" class="read-more">
+                                Read More
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Latest News -->
+        <section class="latest-news">
+            <div class="section-header">
+                <h2 class="section-title">Latest News</h2>
+                <a href="#" class="view-all">
+                    View All News
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="news-grid">
+                <!-- News Card 1 -->
+                <article class="news-card">
+                    <div class="news-card-image">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="news-card-content">
+                        <span class="news-category">Food Security</span>
+                        <h4 class="news-card-title">Winter Food Drive Reaches Record Numbers</h4>
+                        <p class="news-card-excerpt">
+                            Our annual winter food distribution campaign has provided meals to over 5,000 families 
+                            across Morocco, with special focus on remote mountain communities.
+                        </p>
+                        <div class="news-meta">
+                            <span class="news-date">
+                                <i class="far fa-calendar"></i> December 5, 2023
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Card 2 -->
+                <article class="news-card">
+                    <div class="news-card-image">
+                        <i class="fas fa-medkit"></i>
+                    </div>
+                    <div class="news-card-content">
+                        <span class="news-category" style="background: var(--gradient-accent);">Healthcare</span>
+                        <h4 class="news-card-title">Mobile Medical Clinic Serves Remote Villages</h4>
+                        <p class="news-card-excerpt">
+                            Launching our new mobile medical unit to provide essential healthcare services to 
+                            communities without access to medical facilities.
+                        </p>
+                        <div class="news-meta">
+                            <span class="news-date">
+                                <i class="far fa-calendar"></i> November 22, 2023
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Card 3 -->
+                <article class="news-card">
+                    <div class="news-card-image">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="news-card-content">
+                        <span class="news-category">Community</span>
+                        <h4 class="news-card-title">Volunteer Recognition Awards 2023</h4>
+                        <p class="news-card-excerpt">
+                            Celebrating our dedicated volunteers who have contributed over 10,000 hours of service 
+                            this year to support communities in need.
+                        </p>
+                        <div class="news-meta">
+                            <span class="news-date">
+                                <i class="far fa-calendar"></i> November 10, 2023
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Media Coverage -->
+        <section class="media-coverage">
+            <div class="section-header">
+                <h2 class="section-title" style="color: var(--text-primary);">Media Coverage</h2>
+                <a href="#" class="view-all" style="color: var(--charity-teal);">
+                    All Media Mentions
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="media-grid">
+                <div class="media-item">
+                    <div class="media-logo" style="background: var(--gradient-light); color: var(--charity-teal); padding: 1rem; border-radius: 8px;">
+                        <i class="fas fa-tv fa-2x"></i>
+                    </div>
+                    <h4 class="media-name">Morocco News Network</h4>
+                    <p class="media-date">Featured on November 18, 2023</p>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-logo" style="background: var(--gradient-light); color: var(--charity-teal); padding: 1rem; border-radius: 8px;">
+                        <i class="fas fa-newspaper fa-2x"></i>
+                    </div>
+                    <h4 class="media-name">Charity Times</h4>
+                    <p class="media-date">Cover Story - October 2023</p>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-logo" style="background: var(--gradient-light); color: var(--charity-teal); padding: 1rem; border-radius: 8px;">
+                        <i class="fas fa-microphone-alt fa-2x"></i>
+                    </div>
+                    <h4 class="media-name">Community Radio</h4>
+                    <p class="media-date">Interview - September 2023</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Press Releases -->
+        <section class="press-releases">
+            <div class="section-header">
+                <h2 class="section-title">Press Releases</h2>
+                <a href="#" class="view-all">
+                    All Press Releases
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="press-grid">
+                <div class="press-card">
+                    <div class="press-header">
+                        <div class="press-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div>
+                            <h3 class="press-title">Annual Impact Report 2023</h3>
+                            <p class="press-date">Released: December 1, 2023</p>
+                        </div>
+                    </div>
+                    <p class="press-summary">
+                        Comprehensive report detailing our achievements, financial transparency, and future goals 
+                        for continued community support across Morocco.
+                    </p>
+                    <a href="#" class="press-download">
+                        <i class="fas fa-download"></i>
+                        Download Report (PDF)
+                    </a>
+                </div>
+
+                <div class="press-card">
+                    <div class="press-header">
+                        <div class="press-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div>
+                            <h3 class="press-title">Corporate Partnership Announcement</h3>
+                            <p class="press-date">Released: November 5, 2023</p>
+                        </div>
+                    </div>
+                    <p class="press-summary">
+                        New strategic partnership with leading corporations to expand our educational programs 
+                        and create sustainable employment opportunities.
+                    </p>
+                    <a href="#" class="press-download">
+                        <i class="fas fa-external-link-alt"></i>
+                        Read Full Release
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+            <div class="newsletter-content">
+                <h2 class="newsletter-title">Stay Informed</h2>
+                <p class="newsletter-description">
+                    Subscribe to our newsletter to receive the latest news, impact stories, and updates 
+                    about our work in Morocco directly in your inbox.
+                </p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="newsletter-button">
+                        <i class="fas fa-envelope"></i>
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+    <!-- Footer -->
+    <footer class="main-footer">
+        <!-- Wave Separator -->
+        <div class="footer-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+            </svg>
+        </div>
+
+        <!-- Main Footer Content -->
+        <div class="footer-content">
+            <!-- Top Section -->
+            <div class="footer-top">
+                <!-- Logo and Description -->
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="../assets/images/image.png" width="70" alt="Together We Give Logo">
+                        <span class="footer-logo-text">Together We Give</span>
+                    </div>
+                    <p class="footer-description">
+                        A humanitarian charity association dedicated to supporting children and families in need across the Kingdom of Morocco. We provide financial assistance, food supplies, and educational support.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-links">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-menu">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Our Programs</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Office members</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Impact Stories</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Volunteer</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Programs -->
+                <div class="footer-links">
+                    <h3 class="footer-title">Our Programs</h3>
+                    <ul class="footer-menu">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> INDH Initiative</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Qimam Program</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Tamuri Development</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Dare Innovation Factory</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Tanara Project</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> D.Lab Research</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-contact">
+                    <h3 class="footer-title">Contact Us</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>DR EL BAIDA AHMAR LGLALCHA, Taroudant, Morocco</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+212 5 37 20 00 00</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@togetherwegive.org</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon - Fri: 9:00 AM - 6:00 PM</span>
+                        </li>
+                    </ul>
+                    
+                    <!-- Newsletter -->
+                    <div class="newsletter">
+                        <h4>Stay Updated</h4>
+                        <p>Subscribe to our newsletter for latest updates</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Section -->
+            <div class="footer-bottom">
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <span>Secure Donations:</span>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa" title="Visa"></i>
+                        <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+                        <i class="fab fa-cc-paypal" title="PayPal"></i>
+                        <i class="fab fa-cc-amazon-pay" title="Amazon Pay"></i>
+                        <i class="fas fa-university" title="Bank Transfer"></i>
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="copyright">
+                    <p>&copy; <span id="currentYear"></span> Together We Give. All rights reserved.</p>
+                    <div class="legal-links">
+                        <a href="#">Privacy Policy</a>
+                        <span>•</span>
+                        <a href="#">Terms of Service</a>
+                        <span>•</span>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                </div>
+
+                <!-- Back to Top -->
+                <button class="back-to-top" aria-label="Back to top">
+                    <i class="fas fa-arrow-up"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+    <!-- script js -->
+    <script src="../assets/js/main.js"></script>
+     <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 
+                              (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-theme');
+                themeToggle.checked = true;
+            } else {
+                body.classList.remove('dark-theme');
+                themeToggle.checked = false;
+            }
+        }
+
+        themeToggle.addEventListener('change', function() {
+            if (this.checked) {
+                body.classList.add('dark-theme');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.remove('dark-theme');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Category Filtering
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const newsCards = document.querySelectorAll('.featured-card, .news-card');
+
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const category = this.dataset.category;
+                
+                // Filter news cards
+                newsCards.forEach(card => {
+                    if (category === 'all') {
+                        card.style.display = 'flex';
+                    } else {
+                        const cardCategory = card.querySelector('.news-category').textContent.toLowerCase();
+                        if (cardCategory.includes(category) || 
+                            (category === 'featured' && card.classList.contains('featured-card'))) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+
+        // Newsletter Form
+        const newsletterForm = document.querySelector('.newsletter-form');
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const emailInput = this.querySelector('.newsletter-input');
+            const email = emailInput.value;
+            
+            if (email) {
+                // Show success message
+                alert('Thank you for subscribing to our newsletter! You will receive updates soon.');
+                emailInput.value = '';
+                
+                // Add visual feedback
+                const button = this.querySelector('.newsletter-button');
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i> Subscribed!';
+                button.style.background = '#10b981';
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.style.background = '';
+                }, 2000);
+            }
+        });
+
+        // Card hover animations
+        const cards = document.querySelectorAll('.featured-card, .news-card, .media-item, .press-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Smooth scroll for view all links
+        document.querySelectorAll('.view-all').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                // In a real implementation, this would navigate to the full news page
+                alert('This would navigate to the full news/articles page in a complete implementation.');
+            });
+        });
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            initTheme();
+            
+            // Add fade-in animation
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

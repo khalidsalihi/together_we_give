@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Who We Are | Together We Give</title>
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <!-- Custom Styles -->
+      <style>
+        /* ===== WHO WE ARE PAGE STYLES ===== */
+        :root {
+            /* Charity Theme Colors */
+            --charity-blue: #1a5f7a;
+            --charity-teal: #2a9d8f;
+            --charity-gold: #e9c46a;
+            --charity-coral: #f4a261;
+            --charity-sienna: #e76f51;
+            
+            /* Light Theme Colors */
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #6c757d;
+            --text-dark: #343a40;
+            
+            /* Background Colors - Light Theme */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-surface: #ffffff;
+            
+            /* Text Colors - Light Theme */
+            --text-primary: #1a1a1a;
+            --text-secondary: #404040;
+            --text-tertiary: #5a5a5a;
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--charity-blue) 0%, var(--charity-teal) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--charity-coral) 0%, var(--charity-sienna) 100%);
+            --gradient-gold: linear-gradient(135deg, var(--charity-gold) 0%, #f4d35e 100%);
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.16);
+            --shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.2);
+            
+            /* Borders */
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 16px;
+            --border-radius-xl: 20px;
+            --border-radius-full: 50px;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-base: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        /* Dark Theme Variables */
+        .dark-theme {
+            --charity-blue: #2a9d8f;
+            --charity-teal: #1a5f7a;
+            --charity-gold: #e9c46a;
+            --charity-coral: #f4a261;
+            --charity-sienna: #e76f51;
+            
+            /* Dark Theme Colors */
+            --white: #0a0a0a;
+            --light-gray: #1a1a1a;
+            --medium-gray: #2d2d2d;
+            --dark-gray: #a0a0a0;
+            --text-dark: #f5f5f5;
+            
+            /* Background Colors - Dark Theme */
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-surface: #2d2d2d;
+            
+            /* Text Colors - Dark Theme */
+            --text-primary: #ffffff;
+            --text-secondary: #e0e0e0;
+            --text-tertiary: #c7c7c7;
+            
+            /* Adjust shadows for dark mode */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color var(--transition-base), color var(--transition-base);
+        }
+
+        /* Hero Section */
+        .who-we-are-hero {
+            padding: 6rem 1.5rem 4rem;
+            background: linear-gradient(135deg, 
+                rgba(26, 95, 122, 0.95) 0%,
+                rgba(42, 157, 143, 0.9) 100%);
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-theme .who-we-are-hero {
+            background: linear-gradient(135deg, 
+                rgba(26, 26, 26, 0.95) 0%,
+                rgba(45, 45, 45, 0.9) 100%);
+        }
+
+        .who-we-are-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M20,50 Q50,20 80,50 Q50,80 20,50" fill="white"/></svg>') repeat,
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.03"><circle cx="50" cy="50" r="40" fill="white"/></svg>') repeat;
+            background-size: 150px;
+            animation: floatBackground 60s linear infinite;
+        }
+
+        @keyframes floatBackground {
+            from { background-position: 0 0, 100px 100px; }
+            to { background-position: 1000px 1000px, 1100px 1100px; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: white;
+            border-radius: var(--border-radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-xl);
+            animation: floatLogo 3s ease-in-out infinite;
+        }
+
+        .dark-theme .hero-logo {
+            background: var(--bg-surface);
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .hero-logo img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-weight: 400;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 2rem;
+            border-radius: var(--border-radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 1s ease-out 0.6s both;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 160px;
+        }
+
+        .dark-theme .hero-badge {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .badge-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--charity-gold);
+        }
+
+        .badge-label {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .who-we-are-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Section Styles */
+        .content-section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.6rem 1.8rem;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--border-radius-full);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            position: relative;
+            display: inline-block;
+            color: var(--text-primary);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 2rem auto 0;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        /* Our Story Section */
+        .story-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .story-intro {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 0 1rem;
+        }
+
+        .intro-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, 
+                rgba(233, 196, 106, 0.1) 0%,
+                rgba(244, 211, 94, 0.1) 100%);
+            padding: 2.5rem;
+            border-radius: var(--border-radius-xl);
+            border-left: 5px solid var(--charity-gold);
+            margin: 3rem 0;
+        }
+
+        .dark-theme .highlight-box {
+            background: linear-gradient(135deg, 
+                rgba(233, 196, 106, 0.15) 0%,
+                rgba(244, 211, 94, 0.15) 100%);
+        }
+
+        .highlight-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .highlight-title i {
+            color: var(--charity-gold);
+        }
+
+        .highlight-content {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            position: relative;
+            padding: 3rem 0;
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline-path {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gradient-primary);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4rem;
+            width: 45%;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 60px;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 55%;
+            padding-left: 60px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            background: var(--bg-primary);
+            border: 4px solid var(--charity-teal);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -12px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -12px;
+        }
+
+        .timeline-content {
+            background: var(--bg-surface);
+            padding: 2.5rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--medium-gray);
+            position: relative;
+            transition: transform var(--transition-base);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .timeline-year {
+            position: absolute;
+            top: -15px;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.6rem 1.8rem;
+            border-radius: var(--border-radius-full);
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-md);
+            z-index: 9000;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-year {
+            right: 30px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-year {
+            left: 30px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--charity-blue);
+        }
+
+        .timeline-content p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Mission & Vision Section */
+        .mission-vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .mission-card, .vision-card {
+            background: var(--bg-surface);
+            padding: 3rem 2.5rem;
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            transition: transform var(--transition-base);
+            border-top: 5px solid;
+        }
+
+        .mission-card:hover, .vision-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .mission-card {
+            border-color: var(--charity-blue);
+        }
+
+        .vision-card {
+            border-color: var(--charity-teal);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            border-radius: 50%;
+        }
+
+        .mission-card .card-icon {
+            background: var(--gradient-primary);
+        }
+
+        .vision-card .card-icon {
+            background: linear-gradient(135deg, var(--charity-teal) 0%, #1a5f7a 100%);
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .card-content {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Values Section */
+        .values-section {
+            background: linear-gradient(135deg, 
+                rgba(26, 95, 122, 0.05) 0%,
+                rgba(42, 157, 143, 0.05) 100%);
+            border-radius: var(--border-radius-xl);
+            padding: 4rem;
+            margin: 4rem 0;
+        }
+
+        .dark-theme .values-section {
+            background: linear-gradient(135deg, 
+                rgba(26, 95, 122, 0.1) 0%,
+                rgba(42, 157, 143, 0.1) 100%);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            background: var(--bg-surface);
+            padding: 2.5rem 2rem;
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+            transition: all var(--transition-base);
+            border: 2px solid transparent;
+            box-shadow: var(--shadow-md);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--charity-teal);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .value-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .value-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* Our Community Section */
+        .community-section {
+            text-align: center;
+            margin: 5rem 0;
+        }
+
+        .community-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .community-stat {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-surface);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            transition: transform var(--transition-base);
+        }
+
+        .community-stat:hover {
+            transform: translateY(-5px);
+        }
+
+        .community-icon {
+            font-size: 2.5rem;
+            color: var(--charity-teal);
+            margin-bottom: 1rem;
+        }
+
+        .community-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .community-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Expansion Section */
+        .expansion-section {
+            background: linear-gradient(135deg, 
+                rgba(233, 196, 106, 0.1) 0%,
+                rgba(244, 211, 94, 0.1) 100%);
+            border-radius: var(--border-radius-xl);
+            padding: 4rem;
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .dark-theme .expansion-section {
+            background: linear-gradient(135deg, 
+                rgba(233, 196, 106, 0.15) 0%,
+                rgba(244, 211, 94, 0.15) 100%);
+        }
+
+        .expansion-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .expansion-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .expansion-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* CTA Section */
+        .who-we-are-cta {
+            padding: 5rem 2rem;
+            text-align: center;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--border-radius-xl);
+            margin: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-theme .who-we-are-cta {
+            background: linear-gradient(135deg, 
+                rgba(26, 26, 26, 0.95) 0%,
+                rgba(45, 45, 45, 0.9) 100%);
+        }
+
+        .who-we-are-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><circle cx="50" cy="50" r="40" fill="white"/></svg>') repeat;
+            background-size: 100px;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-description {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius-lg);
+            font-weight: 700;
+            text-decoration: none;
+            transition: all var(--transition-base);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--charity-blue);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        .dark-theme .btn-primary {
+            background: var(--bg-surface);
+            color: var(--charity-teal);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .dark-theme .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .theme-toggle {
+            width: 56px;
+            height: 30px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .theme-checkbox {
+            display: none;
+        }
+
+        .theme-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            transition: all var(--transition-base);
+            border-radius: 34px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-slider::before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            transition: all var(--transition-base);
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        .theme-checkbox:checked + .theme-slider::before {
+            transform: translateX(26px);
+            content: "🌙";
+            background: var(--bg-surface);
+        }
+
+        .theme-checkbox:not(:checked) + .theme-slider::before {
+            content: "☀️";
+            background: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .timeline-path {
+                left: 30px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding: 0 0 0 70px !important;
+                text-align: left !important;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-year,
+            .timeline-item:nth-child(even) .timeline-year {
+                left: 80px;
+                right: auto;
+                top: -15px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: 18px;
+                right: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .who-we-are-hero {
+                padding: 4rem 1rem 3rem;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero-badges {
+                gap: 1rem;
+            }
+
+            .hero-badge {
+                min-width: 140px;
+                padding: 1rem 1.5rem;
+            }
+
+            .badge-number {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .content-section {
+                padding: 3rem 0;
+            }
+
+            .mission-vision-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .mission-card, .vision-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .values-section, .expansion-section {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .community-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .who-we-are-cta {
+                padding: 3rem 1.5rem;
+            }
+
+            .cta-title {
+                font-size: 1.8rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-logo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .hero-logo img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .hero-badges {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-badge {
+                width: 100%;
+                max-width: 250px;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .highlight-box {
+                padding: 1.5rem;
+            }
+
+            .community-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="announcement-content">
+            <div class="announcement-item">
+                <i class="fas fa-hands-helping"></i>
+                <span>Supporting families in need across Morocco</span>
+            </div>
+            <div class="announcement-item">
+                <i class="fas fa-heart"></i>
+                <span>Over 12,500 families helped since 2010</span>
+            </div>
+            <div class="announcement-item">
+                <i class="fas fa-users"></i>
+                <span>Join 850+ volunteers making a difference</span>
+            </div>
+            <div class="announcement-item">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Providing education support to 2,300+ children</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-navigation">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="logo-wrapper">
+                <img src="../assets/images/image.png" width="70" alt="Together We Give Logo" class="logo">
+            </div>
+            <div class="brand-identity">
+                <div class="brand-name">Together We Give</div>
+                <div class="brand-tagline">Humanitarian Charity Association</div>
+            </div>
+        </div>    
+        <!-- Right Controls -->
+        <div class="nav-controls">
+            <!-- Language Selector -->
+            <div class="continer_paron" style="display: flex;flex-direction: row; align-items: center; gap:12px;">
+                <div class="language-selector">
+                    <!-- <button class="lang-toggle">
+                        <div class="lang-flag us">EN</div>
+                        <span>English</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>
+                    </button>
+                    <div class="lang-dropdown">
+                        <div class="lang-option" onclick="changeLanguage('ar')">
+                            <div class="lang-flag ma"><img src="../assets/images/morocco.png" width="25" alt="drapo"></div>
+                            <span>العربية</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('en')">
+                            <div class="lang-flag us"><img src="../assets/images/usi.png" width="25" alt="drapo"></div>
+                            <span>English</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('fr')">
+                            <div class="lang-flag fr"><img src="../assets/images/france.png" width="25" alt="drapo"></div>
+                            <span>Français</span>
+                        </div>
+                    </div> -->
+                </div>
+                
+                <!-- Theme Toggle -->
+                <div class="theme-toggle">
+                    <input type="checkbox" id="themeToggle" class="theme-checkbox">
+                    <label for="themeToggle" class="theme-slider"></label>
+                </div>
+            </div>
+            
+            <!-- Auth Buttons -->
+            <div class="auth-section">
+                <a href="../auth/login.html" class="auth-btn btn-login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </a>
+                <a href="../auth/SignUp.html" class="auth-btn btn-signup">
+                    <i class="fas fa-user-plus"></i>
+                    Sign Up
+                </a>
+            </div>
+            
+            <!-- Mobile Toggle -->
+            <button class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Center Navigation -->
+                 <!-- Center Navigation -->
+        <div class="nav-center">
+            <!-- Home -->
+            <div class="nav-item">
+                <a href="../index.php" class="nav-link">
+                    <i class="fas fa-home nav-icon"></i>
+                    Home
+                </a>
+            </div>
+            
+            <!-- About Dropdown -->
+            <div class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-info-circle nav-icon"></i>
+                    About
+                    <i class="fas fa-chevron-down" style="font-size: 0.8rem; margin-left: 0.5rem;"></i>
+                </a>
+                <div class="dropdown-content">
+                    <a href="who_we_are.html" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        Who We Are
+                    </a>
+                    <a href="our_mission.html" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        Our Mission
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        In the News
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        Awards & Recognition
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Programs Dropdown -->
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-project-diagram nav-icon"></i>
+                    Programs
+                    <i class="fas fa-chevron-down" style="font-size: 0.8rem; margin-left: 0.5rem;"></i>
+                </a>
+                <div class="dropdown-content">
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        INDH Initiative
+                    </a>
+                    <a href="../dashboard/raports.html" class="dropdown-link">
+                        <div class="dropdown-icon">
+                        <i class="fas fa-file-alt"></i> <!-- ملف نصي -->
+                        </div>
+                        Reports
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-mountain"></i>
+                        </div>
+                        Qimam Program
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        Tamuri Development
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        Dare Innovation Factory
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        Tanara Project
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        D.Lab Research
+                    </a>
+                </div>
+            </div>
+
+            <!-- members -->
+            <div class="nav-item">
+                <a href="office_members.html" class="nav-link">
+                    <i class="fas fa-users nav-icon"></i> <!-- أيقونة المستخدمين -->
+                    Office members
+                </a>
+            </div>
+            
+            <!-- Impact -->
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-chart-line nav-icon"></i>
+                    Our Impact
+                </a>
+            </div>
+            
+            <!-- Publications -->
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-book-open nav-icon"></i>
+                    Publications
+                </a>
+            </div>
+            
+            <!-- Get Involved Button -->
+            <a href="#" class="donate-btn">
+                <i class="fas fa-hands"></i>
+                Get Involved
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+     <!-- Hero Section -->
+    <section class="who-we-are-hero">
+        <div class="hero-content">
+            <div class="hero-logo">
+                <img src="../assets/images/logo.ico" alt="Together We Give Logo">
+            </div>
+            
+            <h1 class="hero-title">Who We Are</h1>
+            <p class="hero-subtitle">
+                Together We Give is a charitable association founded in 2025 in Douar El Bayda, 
+                Ahmar Kallelcha, Taroudant. Our journey began with a simple yet powerful mission: 
+                to help those in need within our local community.
+            </p>
+            
+            <div class="hero-badges">
+                <div class="hero-badge">
+                    <span class="badge-number">2025</span>
+                    <span class="badge-label">Year Founded</span>
+                </div>
+                <div class="hero-badge">
+                    <span class="badge-number">Taroudant</span>
+                    <span class="badge-label">Birthplace</span>
+                </div>
+                <div class="hero-badge">
+                    <span class="badge-number">Local</span>
+                    <span class="badge-label">Community First</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="who-we-are-content">
+        <!-- Our Story Section -->
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-tag">Our Roots</span>
+                <h2 class="section-title">Our Story</h2>
+                <p class="section-subtitle">
+                    From a small neighborhood initiative to a growing force of compassion in Morocco
+                </p>
+            </div>
+
+            <div class="story-container">
+                <div class="story-intro">
+                    <p class="intro-text">
+                        Together We Give was born in 2025 from the collective compassion of residents 
+                        in Douar El Bayda, Ahmar Kallelcha, Taroudant. Witnessing the needs of our 
+                        neighbors, we came together with a shared vision: no one in our community 
+                        should face hardship alone.
+                    </p>
+                    
+                    <div class="highlight-box">
+                        <h3 class="highlight-title">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Our Humble Beginning
+                        </h3>
+                        <p class="highlight-content">
+                            Starting with just a handful of volunteers, we began by helping families 
+                            in Douar El Bayda with food packages, clothing, and essential supplies. 
+                            Our first initiative during Ramadan 2025 served 50 families, and the 
+                            overwhelming gratitude we received confirmed that we were on the right path.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <div class="timeline-section">
+                    <div class="timeline-path"></div>
+                    
+                    <div class="timeline-container">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">2025</div>
+                            <div class="timeline-content">
+                                <h3>The Beginning in Douar El Bayda</h3>
+                                <p>
+                                    Founded by local volunteers in Ahmar Kallelcha, Taroudant. Our first 
+                                    initiative helped 50 families during Ramadan with food packages and 
+                                    essential supplies. We started with a simple promise: help our neighbors.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">2025-2026</div>
+                            <div class="timeline-content">
+                                <h3>Building Community Trust</h3>
+                                <p>
+                                    Established regular assistance programs for the most vulnerable families 
+                                    in our community. Built strong relationships with local leaders and 
+                                    families, understanding their specific needs and challenges.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">2026-2027</div>
+                            <div class="timeline-content">
+                                <h3>Formalizing Our Structure</h3>
+                                <p>
+                                    Registered as an official charitable association. Developed clear 
+                                    operational procedures, financial transparency systems, and volunteer 
+                                    management processes to ensure sustainable growth.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">Present</div>
+                            <div class="timeline-content">
+                                <h3>Expanding Our Reach</h3>
+                                <p>
+                                    Currently expanding beyond Douar El Bayda to serve more communities 
+                                    in the Taroudant region. Developing partnerships with other organizations 
+                                    and planning for sustainable growth while maintaining our community roots.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision Section -->
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-tag">Our Purpose</span>
+                <h2 class="section-title">Mission & Vision</h2>
+                <p class="section-subtitle">
+                    Guided by compassion, driven by community needs
+                </p>
+            </div>
+
+            <div class="mission-vision-grid">
+                <div class="mission-card">
+                    <div class="card-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3 class="card-title">Our Mission</h3>
+                    <p class="card-content">
+                        To provide immediate and sustainable support to vulnerable families in our community, 
+                        starting with Douar El Bayda and expanding throughout the Taroudant region. We are 
+                        committed to transparent operations, community-based solutions, and empowering 
+                        individuals to overcome challenges through collective support.
+                    </p>
+                </div>
+
+                <div class="vision-card">
+                    <div class="card-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="card-title">Our Vision</h3>
+                    <p class="card-content">
+                        We envision communities in Morocco where no family struggles alone, where neighbors 
+                        support neighbors, and where every individual has access to basic necessities and 
+                        opportunities for a better life. Our goal is to create a model of community-led 
+                        charity that can be replicated throughout Morocco.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Values Section -->
+        <section class="values-section">
+            <div class="section-header">
+                <span class="section-tag">Our Foundation</span>
+                <h2 class="section-title">Our Values</h2>
+                <p class="section-subtitle">
+                    The principles that guide every decision we make
+                </p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="value-title">Community First</h3>
+                    <p class="value-description">
+                        We believe in putting our community's needs first. Every decision is made with 
+                        the well-being of our neighbors in mind, ensuring our efforts directly benefit 
+                        those who need it most.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="value-title">Local Solutions</h3>
+                    <p class="value-description">
+                        We develop solutions that work for our specific community context. By understanding 
+                        local challenges and resources, we create sustainable programs that truly make a difference.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="value-title">Collective Action</h3>
+                    <p class="value-description">
+                        We believe that together we can achieve more than any individual alone. Our strength 
+                        comes from the collective effort of volunteers, donors, and community members.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="value-title">Transparency</h3>
+                    <p class="value-description">
+                        We maintain complete transparency in all our operations. Every donation is accounted for, 
+                        and every decision is made with openness and honesty.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Community Impact -->
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-tag">Local Impact</span>
+                <h2 class="section-title">Our Community</h2>
+                <p class="section-subtitle">
+                    Focused on making a tangible difference where it matters most
+                </p>
+            </div>
+
+            <div class="community-section">
+                <div class="community-stats">
+                    <div class="community-stat">
+                        <i class="fas fa-home community-icon"></i>
+                        <span class="community-number">Douar El Bayda</span>
+                        <span class="community-label">Our Starting Point</span>
+                    </div>
+
+                    <div class="community-stat">
+                        <i class="fas fa-utensils community-icon"></i>
+                        <span class="community-number">200+</span>
+                        <span class="community-label">Families Assisted</span>
+                    </div>
+
+                    <div class="community-stat">
+                        <i class="fas fa-users community-icon"></i>
+                        <span class="community-number">30+</span>
+                        <span class="community-label">Active Volunteers</span>
+                    </div>
+
+                    <div class="community-stat">
+                        <i class="fas fa-calendar-check community-icon"></i>
+                        <span class="community-number">Monthly</span>
+                        <span class="community-label">Regular Assistance</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expansion Section -->
+        <section class="expansion-section">
+            <div class="expansion-content">
+                <h2 class="expansion-title">Growing Together</h2>
+                <p class="expansion-text">
+                    From our humble beginnings in Douar El Bayda, we are now expanding our reach 
+                    to serve more communities in the Taroudant region. Our expansion is guided 
+                    by the same principles that made us successful: community focus, transparency, 
+                    and sustainable support.
+                </p>
+                <p class="expansion-text">
+                    We are actively building partnerships, developing new programs, and creating 
+                    systems that will allow us to help even more families while maintaining the 
+                    personal touch and community connection that defines our work.
+                </p>
+                <a href="get-involved.html" class="cta-button btn-primary">
+                    <i class="fas fa-hands-helping"></i>
+                    Join Our Expansion Journey
+                </a>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="who-we-are-cta">
+            <div class="cta-content">
+                <h2 class="cta-title" style="color: #fff;">Be Part of Our Journey</h2>
+                <p class="cta-description" style="color: #fff;">
+                    Whether you're from Douar El Bayda, Taroudant, or anywhere in Morocco, 
+                    you can help us continue growing and serving more communities in need. 
+                    Together, we can build a stronger, more compassionate Morocco.
+                </p>
+                <div class="cta-buttons">
+                    <a href="get-involved.html" class="cta-button btn-primary">
+                        <i class="fas fa-hands-helping"></i>
+                        Volunteer With Us
+                    </a>
+                    <a href="donate.html" class="cta-button btn-secondary">
+                        <i class="fas fa-heart"></i>
+                        Support Our Work
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- Footer -->
+    <footer class="main-footer">
+        <!-- Wave Separator -->
+        <div class="footer-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+            </svg>
+        </div>
+
+        <!-- Main Footer Content -->
+        <div class="footer-content">
+            <!-- Top Section -->
+            <div class="footer-top">
+                <!-- Logo and Description -->
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="../assets/images/image.png" width="70" alt="Together We Give Logo">
+                        <span class="footer-logo-text">Together We Give</span>
+                    </div>
+                    <p class="footer-description">
+                        A humanitarian charity association dedicated to supporting children and families in need across the Kingdom of Morocco. We provide financial assistance, food supplies, and educational support.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-links">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-menu">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Our Programs</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Office members</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Impact Stories</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Volunteer</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Programs -->
+                <div class="footer-links">
+                    <h3 class="footer-title">Our Programs</h3>
+                    <ul class="footer-menu">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> INDH Initiative</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Qimam Program</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Tamuri Development</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Dare Innovation Factory</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Tanara Project</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> D.Lab Research</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-contact">
+                    <h3 class="footer-title">Contact Us</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>DR EL BAIDA AHMAR LGLALCHA, Taroudant, Morocco</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+212 5 37 20 00 00</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@togetherwegive.org</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon - Fri: 9:00 AM - 6:00 PM</span>
+                        </li>
+                    </ul>
+                    
+                    <!-- Newsletter -->
+                    <div class="newsletter">
+                        <h4>Stay Updated</h4>
+                        <p>Subscribe to our newsletter for latest updates</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom Section -->
+            <div class="footer-bottom">
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <span>Secure Donations:</span>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa" title="Visa"></i>
+                        <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+                        <i class="fab fa-cc-paypal" title="PayPal"></i>
+                        <i class="fab fa-cc-amazon-pay" title="Amazon Pay"></i>
+                        <i class="fas fa-university" title="Bank Transfer"></i>
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="copyright">
+                    <p>&copy; <span id="currentYear"></span> Together We Give. All rights reserved.</p>
+                    <div class="legal-links">
+                        <a href="#">Privacy Policy</a>
+                        <span>•</span>
+                        <a href="#">Terms of Service</a>
+                        <span>•</span>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                </div>
+
+                <!-- Back to Top -->
+                <button class="back-to-top" aria-label="Back to top">
+                    <i class="fas fa-arrow-up"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+    <!-- script js -->
+     <script src="../assets/js/main.js"></script>
+    <script>
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                    
+                    // Animate numbers in stats
+                    if (entry.target.classList.contains('community-stat')) {
+                        const numberElement = entry.target.querySelector('.community-number');
+                        if (numberElement && !entry.target.classList.contains('animated')) {
+                            entry.target.classList.add('animated');
+                            const currentText = numberElement.textContent;
+                            if (currentText.includes('+')) {
+                                const targetNumber = parseInt(currentText.replace(/[+,]/g, ''));
+                                if (!isNaN(targetNumber)) {
+                                    animateCounter(numberElement, targetNumber);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe timeline items
+        document.querySelectorAll('.timeline-item').forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.2}s`;
+            observer.observe(item);
+        });
+
+        // Observe value cards
+        document.querySelectorAll('.value-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // Observe community stats
+        document.querySelectorAll('.community-stat').forEach(stat => {
+            observer.observe(stat);
+        });
+
+        // Observe mission/vision cards
+        document.querySelectorAll('.mission-card, .vision-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Counter animation
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 30;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                    element.textContent = Math.floor(current).toLocaleString() + '+';
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 40);
+        }
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Initialize animations on load
+        window.addEventListener('load', () => {
+            // Add animation delay to hero badges
+            const heroBadges = document.querySelectorAll('.hero-badge');
+            heroBadges.forEach((badge, index) => {
+                badge.style.animationDelay = `${0.6 + (index * 0.2)}s`;
+            });
+        });
+    </script>
+
+</body>
+</html>

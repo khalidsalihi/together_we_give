@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Together We Give - Charity Association</title>
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="announcement-content">
+            <div class="announcement-item">
+                <i class="fas fa-hands-helping"></i>
+                <span>Supporting families in need across Morocco</span>
+            </div>
+            <div class="announcement-item">
+                <i class="fas fa-heart"></i>
+                <span>Over 12,500 families helped since 2010</span>
+            </div>
+            <div class="announcement-item">
+                <i class="fas fa-users"></i>
+                <span>Join 850+ volunteers making a difference</span>
+            </div>
+            <div class="announcement-item">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Providing education support to 2,300+ children</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-navigation">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="logo-wrapper">
+                <img src="../assets/images/image.png" width="70" alt="Together We Give Logo" class="logo">
+            </div>
+            <div class="brand-identity">
+                <div class="brand-name">Together We Give</div>
+                <div class="brand-tagline">Humanitarian Charity Association</div>
+            </div>
+        </div>    
+        <!-- Right Controls -->
+        <div class="nav-controls">
+            <!-- Language Selector -->
+            <div class="continer_paron" style="display: flex;flex-direction: row; align-items: center; gap:12px;">
+                <div class="language-selector">
+                    <!-- <button class="lang-toggle">
+                        <div class="lang-flag us">EN</div>
+                        <span>English</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>
+                    </button>
+                    <div class="lang-dropdown">
+                        <div class="lang-option" onclick="changeLanguage('ar')">
+                            <div class="lang-flag ma"><img src="../assets/images/morocco.png" width="25" alt="drapo"></div>
+                            <span>العربية</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('en')">
+                            <div class="lang-flag us"><img src="../assets/images/usi.png" width="25" alt="drapo"></div>
+                            <span>English</span>
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('fr')">
+                            <div class="lang-flag fr"><img src="../assets/images/france.png" width="25" alt="drapo"></div>
+                            <span>Français</span>
+                        </div>
+                    </div> -->
+                </div>
+                
+                <!-- Theme Toggle -->
+                <div class="theme-toggle">
+                    <input type="checkbox" id="themeToggle" class="theme-checkbox">
+                    <label for="themeToggle" class="theme-slider"></label>
+                </div>
+            </div>
+            
+            <!-- Auth Buttons -->
+            <div class="auth-section">
+                <a href="#" class="auth-btn btn-login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </a>
+                <a href="#" class="auth-btn btn-signup">
+                    <i class="fas fa-user-plus"></i>
+                    Sign Up
+                </a>
+            </div>
+            
+            <!-- Mobile Toggle -->
+            <button class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Center Navigation -->
+                 <!-- Center Navigation -->
+        <div class="nav-center">
+            <!-- Home -->
+            <div class="nav-item">
+                <a href="../index.php" class="nav-link">
+                    <i class="fas fa-home nav-icon"></i>
+                    Home
+                </a>
+            </div>
+            
+            <!-- About Dropdown -->
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-info-circle nav-icon"></i>
+                    About
+                    <i class="fas fa-chevron-down" style="font-size: 0.8rem; margin-left: 0.5rem;"></i>
+                </a>
+                <div class="dropdown-content">
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        Who We Are
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        Our Mission
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        In the News
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        Awards & Recognition
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Programs Dropdown -->
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-project-diagram nav-icon"></i>
+                    Programs
+                    <i class="fas fa-chevron-down" style="font-size: 0.8rem; margin-left: 0.5rem;"></i>
+                </a>
+                <div class="dropdown-content">
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        INDH Initiative
+                    </a>
+                    <a href="../dashboard/raports.html" class="dropdown-link">
+                        <div class="dropdown-icon">
+                        <i class="fas fa-file-alt"></i> <!-- ملف نصي -->
+                        </div>
+                        Reports
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-mountain"></i>
+                        </div>
+                        Qimam Program
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        Tamuri Development
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        Dare Innovation Factory
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        Tanara Project
+                    </a>
+                    <a href="#" class="dropdown-link">
+                        <div class="dropdown-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        D.Lab Research
+                    </a>
+                </div>
+            </div>
+
+            <!-- members -->
+            <div class="nav-item">
+                <a href="office_members.html" class="nav-link active">
+                    <i class="fas fa-users nav-icon"></i> <!-- أيقونة المستخدمين -->
+                    Office members
+                </a>
+            </div>
+            
+            <!-- Impact -->
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-chart-line nav-icon"></i>
+                    Our Impact
+                </a>
+            </div>
+            
+            <!-- Publications -->
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-book-open nav-icon"></i>
+                    Publications
+                </a>
+            </div>
+            
+            <!-- Get Involved Button -->
+            <a href="#" class="donate-btn">
+                <i class="fas fa-hands"></i>
+                Get Involved
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section office-members-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Meet Our Dedicated Office Members</h1>
+            <p class="hero-subtitle">The passionate team behind Together We Give</p>
+        </div>
+    </section>
+
+    <!-- Office Members Section -->
+    <section class="office-members-section">
+        <div class="container">
+            <!-- Introduction -->
+            <div class="members-intro">
+                <h2 class="section-title">Our Leadership Team</h2>
+                <p class="section-description">
+                    Meet the dedicated individuals who lead our charitable efforts. Each member brings unique expertise
+                    and passion to help us achieve our mission of supporting families across Morocco.
+                </p>
+            </div>
+
+            <!-- Members Grid -->
+            <div class="members-grid">
+                <!-- Member 1: Association President -->
+                <div class="member-card">
+                    <div class="member-header">
+                        <div class="member-image">
+                            <img src="../assets/images/khalid.png" alt="Association President">
+                            <div class="member-badge">President</div>
+                        </div>
+                        <div class="member-social">
+                            <a href="#" class="social-icon" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Dr. Ahmed Al-Khalid</h3>
+                        <p class="member-position">Association President</p>
+                        <div class="member-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>PhD in Humanitarian Work</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-award"></i>
+                                <span>15 Years Experience</span>
+                            </div>
+                        </div>
+                        <p class="member-bio">
+                            An outstanding leader in the humanitarian field with over 15 years of experience in managing charitable and development projects across the Kingdom.
+                        </p>
+                        <div class="member-contact">
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span>+212 600 000 001</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>president@togetherwegive.org</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-footer">
+                        <a href="#" class="member-btn">
+                            <i class="fas fa-calendar-alt"></i>
+                            Request an Appointment
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Member 2: Vice President -->
+                <div class="member-card">
+                    <div class="member-header">
+                        <div class="member-image">
+                            <img src="../assets/images/khalid.png" alt="Vice President">
+                            <div class="member-badge" style="background: var(--charity-teal);">Vice President</div>
+                        </div>
+                        <div class="member-social">
+                            <a href="#" class="social-icon" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Sara Al-Alawi</h3>
+                        <p class="member-position">Association Vice President</p>
+                        <div class="member-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Master of Business Administration</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-award"></i>
+                                <span>12 Years Experience</span>
+                            </div>
+                        </div>
+                        <p class="member-bio">
+                            Specializes in development project management with a focus on empowering women and youth in rural areas.
+                        </p>
+                        <div class="member-contact">
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span>+212 600 000 002</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>vicepresident@togetherwegive.org</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-footer">
+                        <a href="#" class="member-btn">
+                            <i class="fas fa-calendar-alt"></i>
+                            Request an Appointment
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Member 3: Treasurer -->
+                <div class="member-card">
+                    <div class="member-header">
+                        <div class="member-image">
+                            <img src="../assets/images/khalid.png" alt="Treasurer">
+                            <div class="member-badge" style="background: var(--charity-coral);">Treasurer</div>
+                        </div>
+                        <div class="member-social">
+                            <a href="#" class="social-icon" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Omar Al-Baqqali</h3>
+                        <p class="member-position">Financial Treasurer</p>
+                        <div class="member-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Master's in Accounting</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-award"></i>
+                                <span>Certified Accountant</span>
+                            </div>
+                        </div>
+                        <p class="member-bio">
+                            A distinguished accountant with extensive experience in managing financial resources and ensuring transparency in non-profit organizations.
+                        </p>
+                        <div class="member-contact">
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span>+212 600 000 003</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>treasurer@togetherwegive.org</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-footer">
+                        <a href="#" class="member-btn">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            Financial Inquiries
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Member 4: Secretary -->
+                <div class="member-card">
+                    <div class="member-header">
+                        <div class="member-image">
+                            <img src="../assets/images/khalid.png" alt="Secretary">
+                            <div class="member-badge" style="background: var(--charity-sienna);">General Secretary</div>
+                        </div>
+                        <div class="member-social">
+                            <a href="#" class="social-icon" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Fatima Al-Zahrani</h3>
+                        <p class="member-position">General Secretary</p>
+                        <div class="member-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Bachelor's in Office Management</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-award"></i>
+                                <span>10 Years Experience</span>
+                            </div>
+                        </div>
+                        <p class="member-bio">
+                            Specializes in office management and documentation, with experience in report preparation and meeting follow-up.
+                        </p>
+                        <div class="member-contact">
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span>+212 600 000 004</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>secretary@togetherwegive.org</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-footer">
+                        <a href="#" class="member-btn">
+                            <i class="fas fa-file-alt"></i>
+                            Documentation & Correspondence
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Member 5: First Assistant -->
+                <div class="member-card">
+                    <div class="member-header">
+                        <div class="member-image">
+                            <img src="../assets/images/khalid.png" alt="First Assistant">
+                            <div class="member-badge" style="background: var(--charity-blue);">First Assistant</div>
+                        </div>
+                        <div class="member-social">
+                            <a href="#" class="social-icon" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Youssef Al-Raysuni</h3>
+                        <p class="member-position">Senior Administrative Assistant</p>
+                        <div class="member-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Diploma in Management</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-award"></i>
+                                <span>8 Years Experience</span>
+                            </div>
+                        </div>
+                        <p class="member-bio">
+                            Specializes in administrative coordination and supporting the association's daily operations, with experience in fieldwork.
+                        </p>
+                        <div class="member-contact">
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span>+212 600 000 005</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>assistant1@togetherwegive.org</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-footer">
+                        <a href="#" class="member-btn">
+                            <i class="fas fa-hands-helping"></i>
+                            Administrative Support
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Member 6: Second Assistant -->
+                <div class="member-card">
+                    <div class="member-header">
+                        <div class="member-image">
+                            <img src="../assets/images/khalid.png" alt="Second Assistant">
+                            <div class="member-badge" style="background: var(--charity-teal);">Second Assistant</div>
+                        </div>
+                        <div class="member-social">
+                            <a href="#" class="social-icon" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-icon" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Lamia Al-Saadi</h3>
+                        <p class="member-position">Administrative Assistant</p>
+                        <div class="member-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Bachelor's in Public Relations</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-award"></i>
+                                <span>6 Years Experience</span>
+                            </div>
+                        </div>
+                        <p class="member-bio">
+                            Specializes in public relations and communication with donors and volunteers, with experience in event organization.
+                        </p>
+                        <div class="member-contact">
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span>+212 600 000 006</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>assistant2@togetherwegive.org</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-footer">
+                        <a href="#" class="member-btn">
+                            <i class="fas fa-handshake"></i>
+                            Public Relations
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="members-stats">
+                <div class="stat-card">
+                    <i class="fas fa-user-tie"></i>
+                    <div class="stat-content">
+                        <h3>6</h3>
+                        <p>Office Members</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-award"></i>
+                    <div class="stat-content">
+                        <h3>10+</h3>
+                        <p>Combined Years of Experience</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <div class="stat-content">
+                        <h3>101+</h3>
+                        <p>Annual Meetings</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-project-diagram"></i>
+                    <div class="stat-content">
+                        <h3>15+</h3>
+                        <p>Completed Projects</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="members-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Contact Our Team</h2>
+                <p>Have an inquiry or wish to collaborate with us? Our team is ready to answer all your questions.</p>
+                <div class="cta-buttons">
+                    <a href="mailto:office@togetherwegive.org" class="cta-btn primary">
+                        <i class="fas fa-envelope"></i>
+                        Email the Office
+                    </a>
+                    <a href="tel:+212537200000" class="cta-btn secondary">
+                        <i class="fas fa-phone"></i>
+                        Call Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="main-footer">
+        <!-- Wave Separator -->
+        <div class="footer-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+            </svg>
+        </div>
+
+        <!-- Main Footer Content -->
+        <div class="footer-content">
+            <!-- Top Section -->
+            <div class="footer-top">
+                <!-- Logo and Description -->
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="../assets/images/image.png" width="70" alt="Together We Give Logo">
+                        <span class="footer-logo-text">Together We Give</span>
+                    </div>
+                    <p class="footer-description">
+                        A humanitarian charity association dedicated to supporting children and families in need across the Kingdom of Morocco. We provide financial assistance, food supplies, and educational support.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-links">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-menu">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Our Programs</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Office members</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Impact Stories</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Volunteer</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Programs -->
+                <div class="footer-links">
+                    <h3 class="footer-title">Our Programs</h3>
+                    <ul class="footer-menu">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> INDH Initiative</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Qimam Program</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Tamuri Development</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Dare Innovation Factory</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Tanara Project</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> D.Lab Research</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-contact">
+                    <h3 class="footer-title">Contact Us</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>DR EL BAIDA AHMAR LGLALCHA, Taroudant, Morocco</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+212 5 37 20 00 00</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@togetherwegive.org</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon - Fri: 9:00 AM - 6:00 PM</span>
+                        </li>
+                    </ul>
+                    
+                    <!-- Newsletter -->
+                    <div class="newsletter">
+                        <h4>Stay Updated</h4>
+                        <p>Subscribe to our newsletter for latest updates</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom Section -->
+            <div class="footer-bottom">
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <span>Secure Donations:</span>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa" title="Visa"></i>
+                        <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+                        <i class="fab fa-cc-paypal" title="PayPal"></i>
+                        <i class="fab fa-cc-amazon-pay" title="Amazon Pay"></i>
+                        <i class="fas fa-university" title="Bank Transfer"></i>
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="copyright">
+                    <p>&copy; <span id="currentYear"></span> Together We Give. All rights reserved.</p>
+                    <div class="legal-links">
+                        <a href="#">Privacy Policy</a>
+                        <span>•</span>
+                        <a href="#">Terms of Service</a>
+                        <span>•</span>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                </div>
+
+                <!-- Back to Top -->
+                <button class="back-to-top" aria-label="Back to top">
+                    <i class="fas fa-arrow-up"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
